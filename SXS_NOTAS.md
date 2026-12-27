@@ -35,16 +35,30 @@ estoura a tela). Tem que funcionar bem no celular.
 6. Corrigir a calculadora (ver abaixo).
 
 ## Descobertas e dúvidas dos números
-- **Fixo ÷ % é quase constante na mesma raridade e estrela** (calculado dos dados atuais):
-  Lendária 2★ ≈ 12.100 (6 de 6 skills); Lendária 3★ ≈ 13.800 (6 de 7). Ou seja, sabendo o %, o
-  fixo sai sozinho. Não se sabe ainda se a constante vem da estrela ou do nível da skill.
-- **Fora do padrão, conferir no jogo:** Combo do Leão (15.788), Lâmina da Perdição (17.174) e
-  Garra de Assura (1.203; fixo 481 parece faltar um dígito).
-- Falta saber como o % cresce por nível/estrela.
+- **Como a skill cresce** (wiki no Fandom, páginas "Skill Overview" e "Skill Ascend"; aproximado):
+  - **nível** sobe só o fixo; **estrela** sobe só o fixo (~15% cada);
+  - **qualidade** (Rara → Épica → Lendária → Mítica → Divina → Imortal) sobe % e fixo
+    (~25% em técnica, ~20% em charm).
+- **Bate com os nossos dados:** fixo ÷ % é quase constante na mesma qualidade e estrela.
+  Lendária 1★ 10.385 (1 skill) · 2★ ≈ 12.100 (6 de 6) · 3★ ≈ 13.800 (6 de 7), ou seja, +17% e +14%
+  por estrela. Mítica 0★ 12.911 · 1★ 14.769 (+14%), 1 skill cada.
+- **Fora do padrão, conferir no jogo:** Combo do Leão (15.788), Lâmina da Perdição (17.174),
+  Garra de Assura (1.203; fixo 481 parece faltar um dígito) e Investida Relâmpago (marcada como
+  Mítico máx, mas com proporção de Mítico 0★). Pode ser só nível de skill diferente.
+- **Falta:** quanto o fixo sobe por **nível**. Nenhuma fonte lida traz o número; precisa de prints
+  da mesma skill em níveis diferentes.
 - **Dano crítico:** o app trata 150% como bônus (crítico = 2,5×). Um guia da comunidade diz que o
   crítico padrão é 150% do dano normal (1,5×). Se for isso, o app infla o crítico. Conferir.
 - O +60% do Símbolo → Impacto e o dano real do Desabamento não entram no total do setup.
 - Maestria Física não entra no cálculo: falta saber a fórmula.
+
+## Fontes (acesso liberado no ambiente `sxs-stats`)
+- Relíquias especiais: planilha do QY Maple, aba "Relic Special Stats" (gid 1227676989). Dá pra ler
+  inteira pela URL `pubhtml/sheet?headers=false&gid=…` (link no HTML do repo dele). A planilha não
+  diz a unidade dos valores.
+- `prydwen.gg/sword-x-staff/skills`: 376 skills com nome em inglês, descrição e recarga, **sem** valores.
+- `gacha.gg/sword-x-staff`: atributos, classes e custos de evolução. Sem fórmula de dano.
+- `zeroluck.gg`: fechou.
 
 ## Onde paramos (27/12/2026)
 Projeto migrado do chat para o Claude Code. Histórico criado; o app ainda não mudou desde a v1.1.
