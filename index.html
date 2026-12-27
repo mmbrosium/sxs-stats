@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SxS Stats</title>
+<style>
+  :root{
+    --bg:#13151a; --panel:#1b1e26; --panel2:#222634; --line:#2e3342;
+    --txt:#e7e9ee; --dim:#9aa2b1; --acc:#f2a73b; --acc2:#5bc0eb;
+    --phys:#c7ccd6; --fogo:#ff6b4a; --vento:#5fd39a; --trevas:#b18cff; --agua:#4aa8ff; --luz:#ffd24a;
+    --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;letter-spacing:.5px}
+  header h1 span{color:var(--acc)}
+  header .sub{color:var(--dim);font-size:12px}
+  main{padding:18px 20px;max-width:1200px;margin:0 auto}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:20px}
+  .panel h2{margin:0 0 12px;font-size:15px;color:var(--acc);font-weight:600}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .stat label{display:block;font-size:11px;color:var(--dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+  .stat input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:7px 9px;font-size:14px}
+  .note{color:var(--dim);font-size:12px;margin-top:8px}
+  .critline{margin-top:10px;font-size:13px;color:var(--dim)}
+  .critline b{color:var(--acc2)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;user-select:none;white-space:nowrap}
+  th:hover{color:var(--txt)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:hover td{background:#1f2430}
+  td input{width:62px;background:transparent;border:1px solid transparent;border-radius:4px;color:var(--txt);padding:3px 4px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+  td input:hover{border-color:var(--line)}
+  td input:focus{border-color:var(--acc);background:var(--panel2);outline:none}
+  td input.name{width:150px;text-align:left}
+  .badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
+  .el-phys{background:#343a47;color:var(--phys)} .el-fogo{background:#3a2420;color:var(--fogo)}
+  .el-vento{background:#1e3329;color:var(--vento)} .el-trevas{background:#2b2440;color:var(--trevas)}
+  .el-agua{background:#1c2c42;color:var(--agua)} .el-luz{background:#3a3420;color:var(--luz)}
+  .dmg-top{color:var(--acc);font-weight:700}
+  .tag{color:var(--dim);font-size:12px}
+  .tag .amp{color:var(--good);font-weight:600}
+  .loadouts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .lo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .lo h3{margin:0 0 4px;font-size:14px}
+  .lo .role{color:var(--dim);font-size:11px;margin-bottom:10px}
+  .lo select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:6px 7px;margin-bottom:6px;font-size:12px}
+  .lo .total{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+  .lo .total b{color:var(--acc);font-size:16px}
+  .lo .warns{margin-top:6px;font-size:11px;line-height:1.5}
+  .lo .warns .w{color:var(--warn)} .lo .warns .g{color:var(--good)}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:600}
+  .filterbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .filterbtns button{padding:4px 10px;font-size:12px}
+  .filterbtns button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+  @media(max-width:820px){.loadouts{grid-template-columns:1fr}.scroll{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SxS <span>Stats</span></h1>
+  <span class="sub">Calculadora de dano & montador de build — Sword x Staff · Berserk</span>
+</header>
+<main>
+
+  <section class="panel">
+    <h2>Atributos do personagem</h2>
+    <div class="stats-grid">
+      <div class="stat"><label>Ataque</label><input id="atk" type="number" value="44000"></div>
+      <div class="stat"><label>Taxa de Crítico (%)</label><input id="critRate" type="number" value="25"></div>
+      <div class="stat"><label>Dano Crítico (%)</label><input id="critDmg" type="number" value="150"></div>
+      <div class="stat"><label>Maestria Física</label><input id="mast" type="number" value="0"></div>
+      <div class="stat"><label>Nível</label><input id="lvl" type="number" value="82"></div>
+    </div>
+    <div class="critline">Multiplicador médio de crítico aplicado: <b id="critMultOut">—</b>
+      &nbsp;·&nbsp; dano = % × Ataque + fixo. Ajusta a taxa de crítico pra simular a <b>Fúria Sangrenta (+40%)</b>.</div>
+    <p class="note">Edita qualquer número da tabela abaixo (toca no valor). Tudo salva sozinho no teu navegador. ATK/crítico são os campos acima.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Técnicas</h2>
+    <div class="filterbtns" id="filters"></div>
+    <div class="scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="name">Skill</th>
+        <th data-k="rarity">Raridade</th>
+        <th data-k="element">Elem.</th>
+        <th class="num" data-k="pct">%/uso</th>
+        <th class="num" data-k="flat">Fixo/uso</th>
+        <th class="num" data-k="cd">Recarga</th>
+        <th data-k="target">Alvo</th>
+        <th class="num" data-k="perCast">Dano/uso ▼</th>
+        <th class="num" data-k="perTurn">Dano/turno*</th>
+        <th data-k="tag">Nota</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="note">* Dano/turno = dano/uso ÷ (recarga + 1): proxy de quantas vezes a skill dispara. Skill sem recarga (0) bate todo turno. Ordena clicando no cabeçalho.</p>
+    <div class="controls" style="margin-top:12px">
+      <button onclick="addSkill()">+ Adicionar skill</button>
+      <button onclick="resetAll()">↺ Restaurar dados originais</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Setups (4 slots cada)</h2>
+    <div class="loadouts" id="loadouts"></div>
+    <p class="note">Os totais são dano/turno somado dos 4 slots — serve pra comparar setups, não é DPS absoluto. Avisos checam elemental, redundância de quebra-de-armadura e combos.</p>
+  </section>
+
+  <p class="note" style="text-align:center;opacity:.6">Relíquias e amuletos entram numa próxima versão. Dados base: resenha de 27/12/2026 · personagem nível 82.</p>
+</main>
+
+<script>
+const DEFAULT_SKILLS = [
+  // pct = fração do ATK por USO (já somado se multi-hit); flat idem; cd null-> sem recarga (0)
+  {name:"Impacto Pesado",      rarity:"Mítico 0★",  element:"phys",  pct:2.92, flat:37700, hits:1, cd:2, target:"único",  tag:"Nuke. Prioriza alvo grande, lança no ar (sem contra-ataque)."},
+  {name:"Espada Pôr do Sol",   rarity:"Mítico 1★",  element:"phys",  pct:1.30, flat:19200, hits:5, cd:1, target:"área",   tag:"AoE 3×2 na frente, 5 hits."},
+  {name:"Investida Relâmpago", rarity:"Mítico máx",element:"phys",  pct:0.785,flat:10100, hits:1, cd:0, target:"linha",  tag:"Sem recarga. +100% dano a escudos e invocações."},
+  {name:"Combo do Leão",       rarity:"Lend 3★",    element:"phys",  pct:0.622,flat:9820,  hits:3, cd:0, target:"único",  tag:"Alvo ALEATÓRIO próximo (traiçoeiro com minions)."},
+  {name:"Corte Quadrante",     rarity:"Lend 3★",    element:"phys",  pct:0.951,flat:13100, hits:1, cd:1, target:"área",   tag:"Ataque em cruz, todos até 1 grade."},
+  {name:"Golpe Giratório",     rarity:"Lend 3★",    element:"phys",  pct:0.848,flat:11720, hits:4, cd:1, target:"área",   tag:"4 giros, área 1 grade ao redor."},
+  {name:"Ataque em Salto",     rarity:"Lend 3★",    element:"phys",  pct:0.837,flat:11500, hits:1, cd:1, target:"área",   tag:"amp:50% Quebra de Armadura 2 (-30% DEF) + mobilidade."},
+  {name:"Desabamento da Montanha",rarity:"Lend 3★", element:"phys", pct:0.651,flat:9020,  hits:1, cd:1, target:"área",   tag:"amp:+ dano REAL = 10% do HP máx do boss (cap 60% ATK)."},
+  {name:"Assalto Fantasma",    rarity:"Lend 3★",    element:"phys",  pct:0.605,flat:8380,  hits:1, cd:0, target:"único",  tag:"Bate e recua 3 (hit-and-run)."},
+  {name:"Golpe Cortante",      rarity:"Lend 2★",    element:"phys",  pct:0.622,flat:7540,  hits:1, cd:0, target:"único",  tag:"Básico, sem recarga."},
+  {name:"Símbolo Fragmentador",rarity:"Lend 1★",    element:"fogo",  pct:0.468,flat:4860,  hits:1, cd:1, target:"único",  tag:"amp:próxima técnica +60% dano. Prioriza alvo grande. COMBO c/ Impacto."},
+  {name:"Escuridão Descende",  rarity:"Lend 2★",    element:"trevas",pct:1.484,flat:17900, hits:1, cd:1, target:"único",  tag:"Remove 1 buff. Prioriza alvo grande. (elemental)"},
+  {name:"Corte Lâmina do Vento",rarity:"Lend 2★",   element:"vento", pct:1.059,flat:12800, hits:1, cd:1, target:"linha",  tag:"AoE 1×4, 50% empurrão. (elemental)"},
+  {name:"Lâmina da Perdição",  rarity:"Lend 0★",    element:"trevas",pct:0.821,flat:14100, hits:1, cd:1, target:"área",   tag:"amp:50% Quebra de Armadura. (elemental, 0★)"},
+  {name:"Golpe de Fogo",       rarity:"Lend 2★",    element:"fogo",  pct:0.544,flat:6590,  hits:1, cd:0, target:"único",  tag:"+100% dano a escudos. (elemental)"},
+  {name:"Aura Flamejante",     rarity:"Lend 2★",    element:"fogo",  pct:0.479,flat:5800,  hits:1, cd:1, target:"área",   tag:"Zona de chama persistente. (elemental)"},
+  {name:"Vendaval Mergulhante",rarity:"Lend 3★",    element:"vento", pct:0.458,flat:6340,  hits:1, cd:0, target:"área",   tag:"(elemental, fraco)"},
+  {name:"Garra de Assura",     rarity:"Lend 0★",    element:"phys",  pct:0.40, flat:481,   hits:1, cd:1, target:"único",  tag:"amp:próxima técnica vira dano Perdição + aumento."},
+  {name:"Símbolo: Fúria Sangrenta",rarity:"Lend 2★",element:"buff",  pct:0,    flat:0,     hits:1, cd:6, target:"self",   tag:"amp:+40% TAXA de crítico + dano crít, 4 turnos. Recarga inicial 0 (abre turno 1)."},
+  {name:"Puxão Gravitacional", rarity:"Lend 2★",    element:"vento", pct:0.175,flat:2120,  hits:1, cd:1, target:"área",   tag:"Puxa inimigos que fogem. Utilidade."},
+];
+
+const SETUPS = [
+  {id:"boss", name:"🎯 Boss / Raid", role:"Alvo único · fecha o Moryu",
+   picks:["Símbolo Fragmentador","Impacto Pesado","Investida Relâmpago","Desabamento da Montanha"]},
+  {id:"padrao", name:"🍚 Padrão (coringa)", role:"Tudo-em-um · 3 míticos + quebra armadura",
+   picks:["Espada Pôr do Sol","Investida Relâmpago","Impacto Pesado","Ataque em Salto"]},
+  {id:"area", name:"🧹 Área / Limpeza", role:"Máximo de alvos",
+   picks:["Espada Pôr do Sol","Golpe Giratório","Corte Quadrante","Investida Relâmpago"]},
+];
+
+const EL_NAMES={phys:"Físico",fogo:"Fogo",vento:"Vento",trevas:"Trevas",agua:"Água",luz:"Luz",buff:"Buff"};
+let skills=[], sortKey="perCast", sortDir=-1, elFilter="all";
+
+function load(){
+  try{const s=localStorage.getItem("sxs_skills"); if(s){skills=JSON.parse(s); return;}}catch(e){}
+  skills=JSON.parse(JSON.stringify(DEFAULT_SKILLS));
+}
+function save(){ try{localStorage.setItem("sxs_skills",JSON.stringify(skills));}catch(e){} }
+function num(id){return parseFloat(document.getElementById(id).value)||0;}
+function critMult(){ return 1 + (num("critRate")/100)*(num("critDmg")/100); }
+function perCast(s){ return (s.pct*num("atk") + s.flat) * critMult(); }
+function perTurn(s){ return perCast(s) / ((s.cd||0)+1); }
+function fmt(n){ return Math.round(n).toLocaleString("pt-BR"); }
+
+function renderCritOut(){ document.getElementById("critMultOut").textContent = "×"+critMult().toFixed(2); }
+
+function renderFilters(){
+  const els=["all","phys","fogo","vento","trevas","buff"];
+  document.getElementById("filters").innerHTML = els.map(e=>
+    `<button class="${elFilter===e?'on':''}" onclick="setFilter('${e}')">${e==="all"?"Todos":EL_NAMES[e]}</button>`).join("");
+}
+function setFilter(e){elFilter=e;renderFilters();renderTable();}
+
+function renderTable(){
+  renderCritOut();
+  let rows=skills.map((s,i)=>({...s,_i:i,perCast:perCast(s),perTurn:perTurn(s)}));
+  if(elFilter!=="all") rows=rows.filter(r=>r.element===elFilter);
+  rows.sort((a,b)=>{
+    let av=a[sortKey],bv=b[sortKey];
+    if(typeof av==="string"){return sortDir*av.localeCompare(bv);}
+    return sortDir*((av||0)-(bv||0));
+  });
+  const maxPC=Math.max(...rows.map(r=>r.perCast));
+  const tb=document.querySelector("#tbl tbody");
+  tb.innerHTML=rows.map(r=>{
+    const tagHtml=r.tag.replace(/amp:/,'<span class="amp">▲</span> ');
+    return `<tr>
+      <td><input class="name" value="${r.name}" onchange="edit(${r._i},'name',this.value)"></td>
+      <td>${r.rarity}</td>
+      <td><span class="badge el-${r.element}">${EL_NAMES[r.element]}</span></td>
+      <td class="num"><input type="number" step="0.001" value="${r.pct}" onchange="edit(${r._i},'pct',parseFloat(this.value))"></td>
+      <td class="num"><input type="number" value="${r.flat}" onchange="edit(${r._i},'flat',parseFloat(this.value))"></td>
+      <td class="num"><input type="number" value="${r.cd}" onchange="edit(${r._i},'cd',parseFloat(this.value))"></td>
+      <td>${r.target}</td>
+      <td class="num ${r.perCast===maxPC?'dmg-top':''}">${fmt(r.perCast)}</td>
+      <td class="num">${fmt(r.perTurn)}</td>
+      <td class="tag">${tagHtml}</td>
+    </tr>`;
+  }).join("");
+}
+function edit(i,k,v){ skills[i][k]=v; save(); renderTable(); renderLoadouts(); }
+function addSkill(){ skills.push({name:"Nova skill",rarity:"—",element:"phys",pct:0,flat:0,hits:1,cd:0,target:"único",tag:""}); save(); renderTable(); renderLoadouts(); }
+function resetAll(){ if(confirm("Restaurar todos os dados originais? Isso apaga tuas edições.")){localStorage.removeItem("sxs_skills");load();renderTable();renderLoadouts();} }
+
+document.querySelectorAll("#tbl th").forEach(th=>{
+  th.onclick=()=>{const k=th.dataset.k; if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="name"||k==="target"||k==="rarity"||k==="element")?1:-1;} renderTable();};
+});
+
+function skillByName(n){return skills.find(s=>s.name===n);}
+function renderLoadouts(){
+  const opts=`<option value="">— vazio —</option>`+skills.map(s=>`<option value="${s.name}">${s.name}</option>`).join("");
+  document.getElementById("loadouts").innerHTML=SETUPS.map(su=>{
+    const sel=getPicks(su);
+    const selects=[0,1,2,3].map(n=>
+      `<select onchange="setPick('${su.id}',${n},this.value)">${opts.replace(`value="${sel[n]}"`,`value="${sel[n]}" selected`)}</select>`).join("");
+    const chosen=sel.map(skillByName).filter(Boolean);
+    const total=chosen.reduce((a,s)=>a+perTurn(s),0);
+    const warns=buildWarns(chosen);
+    return `<div class="lo"><h3>${su.name}</h3><div class="role">${su.role}</div>
+      ${selects}
+      <div class="total">Dano/turno somado: <b>${fmt(total)}</b></div>
+      <div class="warns">${warns}</div></div>`;
+  }).join("");
+}
+const pickState={};
+function getPicks(su){ return pickState[su.id] || (pickState[su.id]=su.picks.slice()); }
+function setPick(id,n,v){ pickState[id][n]=v; renderLoadouts(); }
+function buildWarns(chosen){
+  const out=[];
+  const amps=chosen.filter(s=>/amp:/.test(s.tag));
+  const armor=chosen.filter(s=>/Quebra de Armadura/.test(s.tag));
+  const elem=chosen.filter(s=>["fogo","vento","trevas","agua","luz"].includes(s.element));
+  const hasSigil=chosen.some(s=>s.name==="Símbolo Fragmentador");
+  const hasImpacto=chosen.some(s=>s.name==="Impacto Pesado");
+  if(hasSigil&&hasImpacto) out.push(`<div class="g">✓ Combo Símbolo → Impacto ativo (+60% no nuke)</div>`);
+  if(armor.length>1) out.push(`<div class="w">⚠ ${armor.length} skills de quebra de armadura — não acumula, 1 basta</div>`);
+  if(elem.length) out.push(`<div class="w">⚠ elemental: ${elem.map(s=>s.name).join(", ")} (inimigos resistem)</div>`);
+  if(chosen.some(s=>s.name==="Combo do Leão")) out.push(`<div class="w">⚠ Combo do Leão mira alvo aleatório — ruim com minions</div>`);
+  return out.join("")||`<div class="g">✓ sem alertas</div>`;
+}
+
+["atk","critRate","critDmg"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{renderTable();renderLoadouts();}));
+
+load(); renderFilters(); renderTable(); renderLoadouts();
+</script>
+</body>
+</html>
