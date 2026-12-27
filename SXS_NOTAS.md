@@ -25,7 +25,8 @@ estoura a tela). Tem que funcionar bem no celular.
 - **Versão x.y.z** (27/12): **x** = mudança grande, o app muda de cara; **y** = mudança pequena;
   **z** = microajuste, visual ou hotfix, normalmente até 10, podendo ir até 99. Não inflar número.
 - **Upload e Download em JSON fixos no topo**, nesta e nas próximas versões.
-- Quem abre do zero encontra o "Como usar". Em aberto: junto com o exemplo (Berserk 82) ou vazio.
+- **Quem abre do zero encontra tudo vazio** e o "Como usar" (decidido em 27/12). Exemplo só se a
+  pessoa clicar em "Carregar exemplo".
 - Manter histórico no padrão dos outros projetos (este arquivo + `CHANGELOG.md`).
 - Dados da comunidade: usar como referência, com crédito, conferindo no jogo.
 

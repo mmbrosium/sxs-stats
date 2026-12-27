@@ -20,6 +20,8 @@ Site estático. Roda abrindo o `index.html`. Publicado via GitHub Pages em
 `mmbrosium.github.io/sxs-stats`.
 
 ## Modelo de dados (dentro do `index.html`, const `DEFAULT_SKILLS`)
+O app **começa vazio** (`vazio()`). `DEFAULT_SKILLS`, `EXEMPLO_STATS` e os picks de `SETUPS` formam o
+"Carregar exemplo" (`exemplo()`); `DEFAULT_SKILLS` também é o catálogo da janela de nova skill.
 Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 - `pct` = fração do ATK **por uso** (já somada quando a skill tem múltiplos hits).
 - `flat` = valor fixo **por uso** (idem).

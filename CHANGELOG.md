@@ -6,6 +6,10 @@ Formato baseado em "Keep a Changelog".
 ### Adicionado
 - **Upload** e **Download** em JSON fixos no topo, em todas as abas. O Upload mostra o que tem no
   arquivo e pede confirmação antes de trocar os dados.
+- **O app começa vazio.** Os números do Berserk nível 82 viraram o botão "Carregar exemplo". Quem
+  já tinha algo salvo continua com tudo.
+- **Janela de skill**: adicionar, editar (lápis) e apagar, com qualidade, estrelas, elemento, alvo e
+  nota. Escolhendo um nome conhecido, elemento, alvo e recarga vêm preenchidos.
 - Aba **"Como usar"**, que abre sozinha na primeira visita, no PC e no celular.
 - Formato do arquivo numerado, pra arquivo antigo continuar abrindo nas próximas versões. App
   desatualizado não sobrescreve conta salva por versão mais nova.
