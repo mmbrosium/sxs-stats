@@ -11,6 +11,9 @@ o número, o DPS recalcula na hora.
 ## Arquivos
 - `index.html` — o app inteiro (HTML + CSS + JS vanilla, zero dependências).
 - `README.md` — descrição pública.
+- `CHANGELOG.md` — histórico de versões (atualizar a cada versão).
+- `SXS_NOTAS.md` — decisões, onde paramos e fila de pedidos. **Ler no começo e atualizar ao fim
+  de cada bloco de trabalho.**
 
 Site estático. Roda abrindo o `index.html`. Publicado via GitHub Pages em
 `mmbrosium.github.io/sxs-stats`.
@@ -53,8 +56,7 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 ## Estado atual e roadmap
 - **Persistência:** hoje é `localStorage` (por navegador, não sincroniza entre aparelhos).
   Objetivo do Paulo: storage com **login** (salvar na nuvem, acessar de qualquer device).
-  Opções em aberto: Firebase/Supabase (login real, precisa conta dele) vs. Export/Import JSON
-  (manual, zero setup — já implementado). Decidir antes de wire do backend.
+  Caminho escolhido: **Firebase com login Google** (ver `SXS_NOTAS.md`). Export/Import JSON continua.
 - **A fazer:** aba de **relíquias** (vitrine por elemento), **amuletos/charms** nos 3 setups
   (faltam números: Choque Flamejante, Turbina de Lâminas, Maestria de Ataque + taxa de crítico real).
 
