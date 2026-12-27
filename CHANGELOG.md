@@ -2,6 +2,15 @@
 
 Formato baseado em "Keep a Changelog".
 
+## [1.3.0] — 2026-12-27
+### Adicionado
+- **Login com Google**: atributos, skills e setups ficam na conta e aparecem iguais no PC e no
+  celular, atualizando na hora. Sem login, continua salvando só no navegador.
+- Se o aparelho e a conta tiverem dados diferentes, o app pergunta qual vale.
+- Sem internet, a edição fica no aparelho e vai pra conta quando a conexão volta.
+- Botão pra apagar a conta e os dados dela (aba Dados).
+- `firestore.rules`: cada conta só acessa os próprios dados.
+
 ## [1.2.0] — 2026-12-27
 ### Adicionado
 - **Abas**: Calculadora, Setups e Dados. No celular elas ficam embaixo, na altura do dedão.

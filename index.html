@@ -33,6 +33,16 @@
   .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .lang button{border:0;border-radius:0;padding:7px 11px;font-size:12px;font-weight:600;color:var(--dim);background:none}
   .lang button[aria-pressed=true]{background:var(--acc);color:#1a1200}
+  #btnConta{white-space:nowrap;font-weight:600}
+  #btnConta.on{border-radius:50%;width:34px;height:34px;padding:0;position:relative;text-transform:uppercase}
+  #btnConta.on::after{content:"";position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg);background:var(--good)}
+  #btnConta.warn::after{background:var(--warn)}
+  dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:20px;max-width:min(440px,calc(100vw - 24px))}
+  dialog::backdrop{background:#000a}
+  dialog h2{margin:0 0 8px;font-size:16px;color:var(--acc)}
+  dialog p{margin:0 0 6px}
+  dialog .controls{flex-direction:column}
+  dialog button{padding:11px 14px}
   main{padding:18px 20px 40px;max-width:1200px;margin:0 auto}
 
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:20px}
@@ -94,7 +104,11 @@
     nav{position:fixed;left:0;right:0;bottom:0;z-index:6;gap:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
     nav a{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:12px}
     nav svg{width:22px;height:22px}
-    .lang button{padding:10px 14px}
+    .top{gap:10px}
+    h1{flex:1}
+    .lang button{padding:10px 12px}
+    #btnConta{padding:9px 12px}
+    #btnConta.on{width:40px;height:40px}
     .panel{padding:14px 12px;margin-bottom:14px}
     .stats-grid{grid-template-columns:1fr 1fr}
     .loadouts{grid-template-columns:1fr}
@@ -127,6 +141,7 @@
     <a href="#setups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span data-i18n="tabSetups"></span></a>
     <a href="#dados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-i18n="tabData"></span></a>
   </nav>
+  <button type="button" id="btnConta" hidden></button>
   <div class="lang" role="group" data-i18n-label="langLabel">
     <button type="button" data-lang="pt" title="Português">PT</button>
     <button type="button" data-lang="en" title="English">EN</button>
@@ -169,6 +184,18 @@
   </div>
 
   <div data-tab="dados" hidden>
+    <section class="panel" id="conta">
+      <h2 data-i18n="accTitle"></h2>
+      <p id="contaTxt" style="margin:0"></p>
+      <p class="note" id="contaStatus" role="status"></p>
+      <div class="controls">
+        <button type="button" class="primary" id="btnEntrar" data-i18n="signIn"></button>
+        <button type="button" class="primary" id="btnResolver" data-i18n="cfChoose" hidden></button>
+        <button type="button" id="btnSair" data-i18n="signOut" hidden></button>
+        <button type="button" id="btnApagar" data-i18n="delAcc" hidden></button>
+      </div>
+      <p class="note" data-i18n="accNote"></p>
+    </section>
     <section class="panel">
       <h2 data-i18n="dataTitle"></h2>
       <p class="note" data-i18n="dataNote"></p>
@@ -187,8 +214,19 @@
   </div>
 </main>
 
+<dialog id="conflito" aria-labelledby="cfTitulo">
+  <h2 id="cfTitulo" data-i18n="cfTitle"></h2>
+  <p data-i18n="cfText"></p>
+  <p class="note" id="cfData"></p>
+  <div class="controls">
+    <button type="button" class="primary" id="cfNuvem" data-i18n="cfCloud"></button>
+    <button type="button" id="cfLocal" data-i18n="cfLocal"></button>
+    <button type="button" id="cfDepois" data-i18n="cfLater"></button>
+  </div>
+</dialog>
+
 <script>
-const VERSAO="1.2.0";
+const VERSAO="1.3.0";
 
 /* ---------- dados do jogo ---------- */
 const DEFAULT_SKILLS = [
@@ -263,9 +301,18 @@ const TXT = {
   area:"🧹 Área / Limpeza", areaRole:"Máximo de alvos",
   wCombo:"✓ Combo Símbolo → Impacto ativo (+60% no nuke)", wArmor:"⚠ {n} skills de quebra de armadura: não acumula, 1 basta",
   wElem:"⚠ elemental: {n} (inimigos resistem)", wLion:"⚠ Combo do Leão mira alvo aleatório: ruim com minions", wOk:"✓ sem alertas",
-  dataTitle:"Teus dados", dataNote:"Por enquanto tudo fica salvo só neste navegador. Pra levar pra outro aparelho, exporta aqui e importa lá.",
+  dataTitle:"Teus dados", dataNote:"Cópia em arquivo, pra guardar ou passar pra alguém. Importar troca o que está na tela.",
+  accTitle:"Conta", signIn:"Entrar com Google", signInShort:"Entrar", signOut:"Sair", delAcc:"Apagar minha conta",
+  accOut:"Entra com tua conta Google pra ver os mesmos dados no PC e no celular. Sem conta, tudo continua salvo só neste navegador.",
+  accIn:"Conectado como {n}", accNote:"Na nuvem ficam só teus atributos, skills e setups, e o login guarda teu nome e e-mail do Google. Só você acessa. Dá pra apagar quando quiser.",
+  stSync:"Sincronizando…", stOk:"Tudo salvo na tua conta.", stPend:"Salvo neste aparelho. Vai pra conta quando a internet voltar.", stConf:"Este aparelho e a conta têm dados diferentes. Escolhe qual vale.",
+  stErr:"Não consegui salvar na conta ({n}). Teus dados continuam neste aparelho.", stLoad:"Carregando o login…", stNoSdk:"O login não carregou. Confere a internet e recarrega a página.",
+  erPopup:"O navegador bloqueou a janela do Google. Libera os pop-ups deste site e tenta de novo.", erNet:"Sem internet. Tenta de novo quando voltar.", erLogin:"Não deu pra entrar ({n}).",
+  delAsk:"Apagar tua conta e os dados dela na nuvem? O que está neste aparelho continua aqui.", delOk:"Conta apagada. Teus dados continuam neste aparelho.", delErr:"Não deu pra apagar tudo ({n}). Tenta de novo.",
+  cfTitle:"Qual versão vale?", cfText:"Este aparelho e a tua conta têm dados diferentes. A versão que você não escolher é substituída.", cfWhen:"Última vez que a conta foi salva: {n}",
+  cfCloud:"Usar os dados da conta", cfLocal:"Usar os deste aparelho", cfLater:"Decidir depois", cfChoose:"Escolher versão",
   export:"Exportar JSON", import:"Importar JSON", reset:"Restaurar dados originais",
-  resetAsk:"Restaurar todos os dados originais? Isso apaga tuas edições (skills, atributos e setups).",
+  resetAsk:"Restaurar todos os dados originais? Isso apaga tuas edições (skills, atributos e setups), e também as da conta, se você estiver conectado.",
   imported:"Dados importados!", badFile:"Arquivo inválido.",
   aboutTitle:"Sobre", aboutNote:"Calculadora de dano e montador de build para Sword x Staff, feita por jogador, sem vínculo com o jogo. Números base: Berserk nível 82, em 27/12/2026. Nomes em inglês: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
   version:"Versão",
@@ -286,9 +333,18 @@ const TXT = {
   area:"🧹 AoE / Clear", areaRole:"Most targets",
   wCombo:"✓ Sigil → Impact combo active (+60% on the nuke)", wArmor:"⚠ {n} armor break skills: they don't stack, 1 is enough",
   wElem:"⚠ elemental: {n} (enemies resist it)", wLion:"⚠ Lion Combo hits a random target: bad with minions", wOk:"✓ no warnings",
-  dataTitle:"Your data", dataNote:"For now everything is saved only in this browser. To move it to another device, export here and import there.",
+  dataTitle:"Your data", dataNote:"A file copy, to keep or send to someone. Importing replaces what is on screen.",
+  accTitle:"Account", signIn:"Sign in with Google", signInShort:"Sign in", signOut:"Sign out", delAcc:"Delete my account",
+  accOut:"Sign in with your Google account to see the same data on your computer and phone. Without an account, everything stays saved only in this browser.",
+  accIn:"Signed in as {n}", accNote:"The cloud only keeps your stats, skills and setups, and the login keeps your Google name and email. Only you can access it. You can delete it anytime.",
+  stSync:"Syncing…", stOk:"Everything saved to your account.", stPend:"Saved on this device. It goes to your account when you are back online.", stConf:"This device and your account have different data. Choose which one to keep.",
+  stErr:"Could not save to your account ({n}). Your data is still on this device.", stLoad:"Loading sign-in…", stNoSdk:"Sign-in did not load. Check your connection and reload the page.",
+  erPopup:"The browser blocked the Google window. Allow pop-ups for this site and try again.", erNet:"You are offline. Try again when you are back.", erLogin:"Could not sign in ({n}).",
+  delAsk:"Delete your account and its cloud data? What is on this device stays here.", delOk:"Account deleted. Your data is still on this device.", delErr:"Could not delete everything ({n}). Try again.",
+  cfTitle:"Which version should we keep?", cfText:"This device and your account have different data. The version you don't choose gets replaced.", cfWhen:"Account last saved: {n}",
+  cfCloud:"Use my account's data", cfLocal:"Use this device's data", cfLater:"Decide later", cfChoose:"Choose version",
   export:"Export JSON", import:"Import JSON", reset:"Restore original data",
-  resetAsk:"Restore all original data? This erases your edits (skills, stats and setups).",
+  resetAsk:"Restore all original data? This erases your edits (skills, stats and setups), including the ones in your account if you are signed in.",
   imported:"Data imported!", badFile:"Invalid file.",
   aboutTitle:"About", aboutNote:"Damage calculator and build planner for Sword x Staff, made by a player, not affiliated with the game. Base numbers: level 82 Berserker, as of 2026-12-27. English names: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
   version:"Version",
@@ -301,7 +357,7 @@ function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)
 
 let lang=store("sxs_lang");
 if(!TXT[lang]) lang=/^pt/i.test(navigator.language||"")?"pt":"en";
-function t(k,n){ return TXT[lang][k].replace("{n}",n); }
+function t(k,n){ return TXT[lang][k].replace("{n}",()=>n); }
 function setLang(l){ lang=l; store("sxs_lang",l); renderAll(); }
 
 // O que fica salvo é sempre em português; estas funções só mudam o que aparece na tela.
@@ -332,11 +388,11 @@ function load(){
   pickState=cleanPicks(storeJSON("sxs_picks"));
   setStats(storeJSON("sxs_stats"));
 }
-function save(){ store("sxs_skills",JSON.stringify(skills)); }
-function savePicks(){ store("sxs_picks",JSON.stringify(pickState)); }
+function save(){ store("sxs_skills",JSON.stringify(skills)); mexeu(); }
+function savePicks(){ store("sxs_picks",JSON.stringify(pickState)); mexeu(); }
 function getStats(){ return Object.fromEntries(STAT_IDS.map(id=>[id,$(id).value])); }
 function setStats(o){ if(o) STAT_IDS.forEach(id=>{ if(o[id]!=null) $(id).value=o[id]; }); }
-function saveStats(){ store("sxs_stats",JSON.stringify(getStats())); }
+function saveStats(){ store("sxs_stats",JSON.stringify(getStats())); mexeu(); }
 
 /* ---------- contas ---------- */
 function num(id){ return parseFloat($(id).value)||0; }
@@ -437,8 +493,7 @@ function buildWarns(chosen){
 /* ---------- dados ---------- */
 function resetAll(){
   if(!confirm(t("resetAsk"))) return;
-  try{ ["sxs_skills","sxs_picks","sxs_stats"].forEach(k=>localStorage.removeItem(k)); }catch(e){}
-  location.reload();
+  usaDados(padrao()); save(); savePicks(); saveStats(); renderAll();
 }
 function exportData(){
   const blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),stats:getStats(),skills,picks:pickState},null,2)],{type:"application/json"});
@@ -458,6 +513,174 @@ async function importData(input){
   input.value="";
 }
 
+/* ---------- conta e nuvem (Firebase) ----------
+   Tudo é salvo primeiro no navegador; com login, vai também pra users/{uid} no Firestore.
+   sync = {uid, rev, dirty}: de qual conta e versão são os dados daqui, e se há edição por enviar.
+   Quando os dois lados mudaram, o app pergunta em vez de sobrescrever. */
+const FB_CONFIG={ // público por natureza: quem protege os dados é o firestore.rules
+  apiKey:"AIzaSyBZNOCCQG_DZTW_Ani2HIR5qqGTtni_O7U", authDomain:"sxs-stats.firebaseapp.com", projectId:"sxs-stats",
+  storageBucket:"sxs-stats.firebasestorage.app", messagingSenderId:"189507972962", appId:"1:189507972962:web:d9a2ffef83006dc443463b"
+};
+const FB_URL="https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+let sync=storeJSON("sxs_sync")||{}, fb=null, user=null, nuvem=null, ref=null, parar=null;
+let situ="stLoad", situN="", enviando=false, edicoes=0, timer=0, chegou=null;
+const velhas=new Set(); // versões que este aparelho já substituiu: aviso atrasado delas é ignorado
+
+function setSync(o){ sync=o; store("sxs_sync",JSON.stringify(o)); }
+function setStatus(k,n){ situ=k; situN=n||""; renderConta(); }
+function normal(d){
+  const picks=cleanPicks(d.picks), st=d.stats||{};
+  return {stats:Object.fromEntries(STAT_IDS.map(id=>[id,String(st[id]??$(id).defaultValue)])),
+    skills:(Array.isArray(d.skills)?d.skills:[]).filter(Boolean).map(cleanSkill),
+    picks:Object.fromEntries(SETUPS.map(su=>[su.id,picks[su.id]||su.picks.slice()]))};
+}
+function padrao(){ return normal({skills:DEFAULT_SKILLS}); }
+function daqui(){ return normal({stats:getStats(),skills,picks:pickState}); }
+function igual(a,b){ return JSON.stringify(normal(a))===JSON.stringify(normal(b)); }
+function usaDados(d){ d=normal(d); skills=d.skills; pickState=d.picks; setStats(d.stats); }
+
+function mexeu(){
+  edicoes++;
+  if(sync.uid&&!sync.dirty) setSync({...sync,dirty:true});
+  if(user){ clearTimeout(timer); timer=setTimeout(confere,800); }
+}
+function confere(){
+  if(!user||enviando) return;
+  if(!nuvem) return sync.dirty&&!navigator.onLine?setStatus("stPend"):undefined;
+  const c=nuvem.dados, meu=sync.uid===user.uid;
+  if(!c){
+    if(meu&&sync.rev){ setSync({}); fb.auth.signOut(fb.au); return; } // conta apagada em outro aparelho
+    return envia();
+  }
+  if(meu&&c.rev===sync.rev) return sync.dirty?envia():setStatus("stOk");
+  if(igual(c,daqui())){ setSync({uid:user.uid,rev:c.rev,dirty:false}); fecha(); return setStatus("stOk"); }
+  if(meu?!sync.dirty:igual(daqui(),padrao())) return baixa();
+  setStatus("stConf"); pergunta();
+}
+function baixa(){
+  const c=nuvem.dados;
+  usaDados(c);
+  store("sxs_skills",JSON.stringify(skills)); store("sxs_picks",JSON.stringify(pickState)); store("sxs_stats",JSON.stringify(getStats()));
+  setSync({uid:user.uid,rev:c.rev,dirty:false});
+  fecha(); renderAll(); setStatus("stOk");
+}
+async function envia(){
+  const F=fb.fs, u=user, r=ref, n=edicoes, base=sync.uid===u.uid?sync.rev:undefined;
+  const dados={v:1,rev:crypto.randomUUID(),...daqui()};
+  enviando=true; chegou=null; setStatus("stSync");
+  let erro=null, mudou=false;
+  try{
+    await F.runTransaction(fb.db,async tx=>{
+      const d=await tx.get(r);
+      mudou=d.exists()&&d.data().rev!==base;
+      if(!mudou) tx.set(r,{...dados,updatedAt:F.serverTimestamp()});
+      else nuvem={dados:d.data()};
+    });
+  }catch(e){ erro=e; }
+  enviando=false;
+  if(user!==u) return user?confere():undefined;
+  if(erro){
+    if(!sync.uid) setSync({uid:u.uid,dirty:true});
+    return /unavailable|deadline|network|offline/.test(erro.code+erro.message)||!navigator.onLine?setStatus("stPend"):setStatus("stErr",erro.code||"?");
+  }
+  if(!mudou){
+    nuvem={dados};
+    if(base) velhas.add(base);
+    setSync({uid:u.uid,rev:dados.rev,dirty:edicoes!==n});
+    // outro aparelho salvou enquanto este enviava: busca a versão atual
+    if(chegou&&chegou.rev!==dados.rev&&chegou.rev!==base)
+      try{ const d=await F.getDoc(r); if(d.exists()&&user===u) nuvem={dados:d.data()}; }catch(e){}
+  }
+  confere();
+}
+
+function pergunta(){
+  const q=nuvem.dados.updatedAt;
+  $("cfData").textContent=q&&q.toDate?t("cfWhen",q.toDate().toLocaleString(lang==="en"?"en-US":"pt-BR",{dateStyle:"short",timeStyle:"short"})):"";
+  if(!$("conflito").open&&!pergunta.adiado) $("conflito").showModal();
+}
+function fecha(){ pergunta.adiado=false; if($("conflito").open) $("conflito").close(); }
+$("conflito").addEventListener("cancel",()=>pergunta.adiado=true);
+$("cfDepois").onclick=()=>{ fecha(); pergunta.adiado=true; };
+$("cfNuvem").onclick=baixa;
+$("cfLocal").onclick=()=>{ setSync({uid:user.uid,rev:nuvem.dados.rev,dirty:true}); fecha(); envia(); };
+$("btnResolver").onclick=()=>{ pergunta.adiado=false; confere(); };
+
+async function entra(){
+  if(!fb) return;
+  try{ await fb.auth.signInWithPopup(fb.au,fb.provider); }
+  catch(e){
+    const c=e.code||"?";
+    if(/popup-closed|cancelled-popup/.test(c)) return;
+    alert(/popup-blocked/.test(c)?t("erPopup"):/network/.test(c)?t("erNet"):t("erLogin",c));
+  }
+}
+async function apaga(){
+  if(!confirm(t("delAsk"))) return;
+  const u=user;
+  try{
+    // o Google pede login recente pra apagar a conta: confirma antes de mexer em qualquer coisa
+    await fb.auth.reauthenticateWithPopup(u,fb.provider);
+    if(parar) parar(); parar=null; clearTimeout(timer);
+    await fb.fs.deleteDoc(ref); setSync({});
+    await fb.auth.deleteUser(u);
+    alert(t("delOk"));
+  }catch(e){
+    if(!/popup-closed|cancelled-popup/.test(e.code||"")) alert(t("delErr",e.code||"?"));
+    if(!parar&&user) ouve();
+  }
+}
+$("btnEntrar").onclick=entra;
+$("btnSair").onclick=()=>fb.auth.signOut(fb.au);
+$("btnApagar").onclick=apaga;
+$("btnConta").onclick=()=>{ if(user) location.hash="dados"; else entra(); };
+
+function ouve(){
+  parar=fb.fs.onSnapshot(ref,d=>{
+    if(d.metadata.fromCache&&!d.exists()){ if(!navigator.onLine) setStatus("stPend"); return; }
+    const c=d.exists()?d.data():null;
+    if(enviando){ chegou=c; return; } // a própria transação confere a versão
+    if(c&&velhas.has(c.rev)) return;
+    nuvem={dados:c};
+    confere();
+  },e=>setStatus("stErr",e.code||"?"));
+}
+async function trocaUsuario(u){
+  if(parar) parar(); parar=null; clearTimeout(timer);
+  user=u; nuvem=null; fecha();
+  if(!u) return setStatus("");
+  setStatus("stSync");
+  try{
+    if(!fb.fs){ const F=await import(FB_URL+"firestore.js"); fb.db=F.getFirestore(fb.app); fb.fs=F; }
+  }catch(e){ return setStatus("stNoSdk"); }
+  if(user!==u) return;
+  ref=fb.fs.doc(fb.db,"users",u.uid);
+  ouve();
+}
+async function ligaNuvem(){
+  try{
+    const [A,auth]=await Promise.all([import(FB_URL+"app.js"),import(FB_URL+"auth.js")]);
+    const app=A.initializeApp(FB_CONFIG), au=auth.getAuth(app), provider=new auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    fb={app,auth,au,provider};
+    auth.onAuthStateChanged(au,trocaUsuario);
+  }catch(e){ setStatus("stNoSdk"); }
+}
+addEventListener("online",()=>{ if(user) confere(); });
+
+function renderConta(){
+  const b=$("btnConta"), quem=user&&(user.email||user.displayName||"?");
+  b.hidden=!fb;
+  b.className=user?"on"+(situ==="stOk"||situ==="stSync"?"":" warn"):"";
+  b.textContent=user?quem[0]:t("signInShort");
+  b.setAttribute("aria-label",user?t("accIn",quem):t("signIn"));
+  $("contaTxt").textContent=user?t("accIn",quem):t("accOut");
+  $("contaStatus").textContent=situ?t(situ,situN):"";
+  $("btnEntrar").hidden=!!user; $("btnEntrar").disabled=!fb;
+  $("btnSair").hidden=$("btnApagar").hidden=!user;
+  $("btnResolver").hidden=!user||situ!=="stConf";
+}
+
 /* ---------- abas e início ---------- */
 function showTab(){
   const tabs=[...document.querySelectorAll("[data-tab]")];
@@ -471,14 +694,14 @@ function renderAll(){
   document.querySelectorAll("[data-i18n]").forEach(e=>e.innerHTML=t(e.dataset.i18n));
   document.querySelectorAll("[data-i18n-label]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.i18nLabel)));
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  renderFilters(); renderTable(); renderLoadouts();
+  renderFilters(); renderTable(); renderLoadouts(); renderConta();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 STAT_IDS.forEach(id=>$(id).addEventListener("input",()=>{ saveStats(); renderTable(); renderLoadouts(); }));
 $("sortSel").onchange=e=>sortBy(e.target.value);
 addEventListener("hashchange",showTab);
 $("versao").textContent=VERSAO;
-load(); renderAll(); showTab();
+load(); renderAll(); showTab(); ligaNuvem();
 </script>
 </body>
 </html>

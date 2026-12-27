@@ -9,7 +9,8 @@ gente converte em build ótima. A ferramenta é a versão viva disso — tipo pl
 o número, o DPS recalcula na hora.
 
 ## Arquivos
-- `index.html` — o app inteiro (HTML + CSS + JS vanilla, zero dependências).
+- `index.html` — o app inteiro (HTML + CSS + JS vanilla; a única dependência é o SDK do Firebase, via CDN).
+- `firestore.rules` — regras do banco. Mudou aqui, tem que publicar no painel do Firebase.
 - `README.md` — descrição pública.
 - `CHANGELOG.md` — histórico de versões (atualizar a cada versão).
 - `SXS_NOTAS.md` — decisões, onde paramos e fila de pedidos. **Ler no começo e atualizar ao fim
@@ -63,12 +64,14 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 - **🧹 Área/Limpeza:** Espada Pôr do Sol · Golpe Giratório · Corte Quadrante · Investida Relâmpago.
 
 ## Estado atual e roadmap
-- **Persistência:** hoje é `localStorage` (por navegador, não sincroniza entre aparelhos).
-  Objetivo do Paulo: storage com **login** (salvar na nuvem, acessar de qualquer device).
-  Caminho escolhido: **Firebase com login Google** (ver `SXS_NOTAS.md`). Export/Import JSON continua.
+- **Persistência:** `localStorage` sempre; com login Google, também no Firestore em `users/{uid}`
+  (`{v, rev, stats, skills, picks, updatedAt}`). `sxs_sync = {uid, rev, dirty}` diz de qual conta e
+  versão são os dados locais. `mexeu()` marca edição, `confere()` decide enviar, baixar ou perguntar,
+  `envia()` usa transação pra não sobrescrever versão mais nova. Campo novo no documento precisa
+  entrar em `normal()` e no `firestore.rules`.
 - **A fazer:** aba de **relíquias** (vitrine por elemento), **amuletos/charms** nos 3 setups
   (faltam números: Choque Flamejante, Turbina de Lâminas, Maestria de Ataque + taxa de crítico real).
 
 ## Convenções
 - App em **pt-BR e inglês**; commits e notas em pt-BR, tom direto e informal. Sem framework, sem passo de build.
-- Ao mexer no `index.html`, manter o estilo: dark, compacto, tabela editável, sem libs externas.
+- Ao mexer no `index.html`, manter o estilo: dark, compacto, tabela editável, sem libs externas (fora o Firebase).

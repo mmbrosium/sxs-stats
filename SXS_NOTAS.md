@@ -27,7 +27,7 @@ estoura a tela). Tem que funcionar bem no celular.
 
 ## Fila de pedidos
 1. ~~Base nova: abas, layout de celular e PT/EN.~~ Feito na v1.2.0.
-2. Login e nuvem (o criador cria o projeto no Firebase e manda o `firebaseConfig`).
+2. Login e nuvem: código pronto na v1.3.0. Falta o criador ativar no painel (ver "Onde paramos").
 3. **Valores automáticos por nível**: escolhe o nível/estrela da skill e o app preenche % e fixo;
    edição manual continua possível.
 4. Mostrar **quanto cada atributo aumenta o dano** (ex.: +1% de crítico, +1000 de ATK).
@@ -63,6 +63,10 @@ estoura a tela). Tem que funcionar bem no celular.
 - `zeroluck.gg`: fechou.
 
 ## Onde paramos (27/12/2026)
-v1.2.0 no branch `claude/epic-johnson-swkn5d` (falta juntar na `main` pra aparecer no site).
+v1.3.0 no branch `claude/epic-johnson-swkn5d` (falta juntar na `main` pra aparecer no site).
 As contas não mudaram: os totais dos setups são iguais aos da v1.1.
-Próximo: login (esperando o projeto no Firebase) e valores por nível (esperando prints).
+Projeto Firebase `sxs-stats` criado (plano Spark, sem Analytics e sem Gemini). **Falta conferir no painel:** login
+Google ativado, domínio `mmbrosium.github.io` autorizado, Firestore criado em `southamerica-east1`
+e regras do `firestore.rules` publicadas. Sincronização e regras testadas no emulador; a janela
+de login do Google só dá pra testar no site publicado.
+Próximo: valores por nível (esperando prints) e relíquias.
