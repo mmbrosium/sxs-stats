@@ -1,0 +1,63 @@
+# SxS Stats — contexto do projeto
+
+Ferramenta web (página única, sem build) que calcula dano e monta builds para o jogo
+**Sword x Staff**. Serve ao personagem do Paulo (`mmbrosium`): classe **Berserk**
+(caminho Guerreiro → Duelista → Berserker), por volta do **nível 82**.
+
+Nasceu de "resenhas" (sessões de análise) em que o Paulo narra os números do jogo e a
+gente converte em build ótima. A ferramenta é a versão viva disso — tipo planilha: edita
+o número, o DPS recalcula na hora.
+
+## Arquivos
+- `index.html` — o app inteiro (HTML + CSS + JS vanilla, zero dependências).
+- `README.md` — descrição pública.
+
+Site estático. Roda abrindo o `index.html`. Publicado via GitHub Pages em
+`mmbrosium.github.io/sxs-stats`.
+
+## Modelo de dados (dentro do `index.html`, const `DEFAULT_SKILLS`)
+Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
+- `pct` = fração do ATK **por uso** (já somada quando a skill tem múltiplos hits).
+- `flat` = valor fixo **por uso** (idem).
+- `cd` = recarga em turnos (`0` = sem recarga, dispara todo turno).
+- `element` = `phys | fogo | vento | trevas | agua | luz | buff`.
+- `tag` com prefixo `amp:` marca skills de amplificação/utilidade (viram ▲ verde e entram nos avisos).
+
+## Fórmulas (fonte da verdade do cálculo)
+- `critMult = 1 + (critRate/100) × (critDmg/100)`
+- `danoPorUso = (pct × ATK + flat) × critMult`
+- `danoPorTurno = danoPorUso / (cd + 1)`  ← proxy de frequência de disparo
+- Totais de setup = soma do `danoPorTurno` dos 4 slots (comparativo, não DPS absoluto).
+
+## Mecânicas do jogo já apuradas (não reaprender do zero)
+- **Build é física pura.** Prioridade de substat: **Maestria Física > ATK > SPD** (arma/manopla/botas).
+  Maestria Elemental é substat a EVITAR. Logo **afinidade elemental ≈ irrelevante** pra esse
+  personagem — por isso skills elementais (fogo/vento/trevas) são preteridas, mesmo com % alta.
+- **Combo de boss:** `Símbolo Fragmentador` (+60% dano na próxima técnica, prioriza alvo grande)
+  → `Impacto Pesado` (nuke de 166k/uso). O app acende "✓ Combo ativo" quando os dois estão juntos.
+- **Quebra de armadura (-30% DEF) não acumula** — só a de maior nível vale, então 1 skill basta.
+  Candidatas: `Ataque em Salto` (física, preferida) ou `Lâmina da Perdição` (trevas, 0★).
+- **Impacto Pesado** é a maior fonte de dano single-target, disparado (mítico). Nunca bancar.
+- **Combo do Leão** mira alvo ALEATÓRIO próximo — ruim com minions. `Investida Relâmpago`
+  (mítica, sem recarga) bate ele em dano e confiabilidade.
+- **Relíquias (a implementar):** todos os atributos já ficam ativos só por possuir a relíquia;
+  pôr no display dá **+20%** nos atributos daquela relíquia. Só vale display em relíquia de
+  linha **Afinidade** (dano) — linha **Égide** = resistência, inútil pra DPS. Como a build é
+  física, as de **Ataque** ganham das de afinidade pura (ex: Tabuleta Ancestral fica no banco).
+
+## Os 3 setups (const `SETUPS`)
+- **🎯 Boss/Raid:** Símbolo Fragmentador · Impacto Pesado · Investida Relâmpago · Desabamento da Montanha.
+- **🍚 Padrão (coringa):** Espada Pôr do Sol · Investida Relâmpago · Impacto Pesado · Ataque em Salto.
+- **🧹 Área/Limpeza:** Espada Pôr do Sol · Golpe Giratório · Corte Quadrante · Investida Relâmpago.
+
+## Estado atual e roadmap
+- **Persistência:** hoje é `localStorage` (por navegador, não sincroniza entre aparelhos).
+  Objetivo do Paulo: storage com **login** (salvar na nuvem, acessar de qualquer device).
+  Opções em aberto: Firebase/Supabase (login real, precisa conta dele) vs. Export/Import JSON
+  (manual, zero setup — já implementado). Decidir antes de wire do backend.
+- **A fazer:** aba de **relíquias** (vitrine por elemento), **amuletos/charms** nos 3 setups
+  (faltam números: Choque Flamejante, Turbina de Lâminas, Maestria de Ataque + taxa de crítico real).
+
+## Convenções
+- Tudo em **pt-BR**, tom direto e informal. Sem framework, sem passo de build.
+- Ao mexer no `index.html`, manter o estilo: dark, compacto, tabela editável, sem libs externas.

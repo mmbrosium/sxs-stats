@@ -106,6 +106,9 @@
     <p class="note">* Dano/turno = dano/uso ÷ (recarga + 1): proxy de quantas vezes a skill dispara. Skill sem recarga (0) bate todo turno. Ordena clicando no cabeçalho.</p>
     <div class="controls" style="margin-top:12px">
       <button onclick="addSkill()">+ Adicionar skill</button>
+      <button class="primary" onclick="exportData()">⬇ Exportar JSON</button>
+      <button onclick="document.getElementById('importFile').click()">⬆ Importar JSON</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(this)">
       <button onclick="resetAll()">↺ Restaurar dados originais</button>
     </div>
   </section>
@@ -205,7 +208,7 @@ function renderTable(){
 }
 function edit(i,k,v){ skills[i][k]=v; save(); renderTable(); renderLoadouts(); }
 function addSkill(){ skills.push({name:"Nova skill",rarity:"—",element:"phys",pct:0,flat:0,hits:1,cd:0,target:"único",tag:""}); save(); renderTable(); renderLoadouts(); }
-function resetAll(){ if(confirm("Restaurar todos os dados originais? Isso apaga tuas edições.")){localStorage.removeItem("sxs_skills");load();renderTable();renderLoadouts();} }
+function resetAll(){ if(confirm("Restaurar todos os dados originais? Isso apaga tuas edições (skills, atributos e setups).")){["sxs_skills","sxs_picks","sxs_stats"].forEach(k=>localStorage.removeItem(k));location.reload();} }
 
 document.querySelectorAll("#tbl th").forEach(th=>{
   th.onclick=()=>{const k=th.dataset.k; if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="name"||k==="target"||k==="rarity"||k==="element")?1:-1;} renderTable();};
@@ -227,9 +230,11 @@ function renderLoadouts(){
       <div class="warns">${warns}</div></div>`;
   }).join("");
 }
-const pickState={};
+let pickState={};
+function loadPicks(){ try{const s=localStorage.getItem("sxs_picks"); if(s){pickState=JSON.parse(s);}}catch(e){} }
+function savePicks(){ try{localStorage.setItem("sxs_picks",JSON.stringify(pickState));}catch(e){} }
 function getPicks(su){ return pickState[su.id] || (pickState[su.id]=su.picks.slice()); }
-function setPick(id,n,v){ pickState[id][n]=v; renderLoadouts(); }
+function setPick(id,n,v){ pickState[id][n]=v; savePicks(); renderLoadouts(); }
 function buildWarns(chosen){
   const out=[];
   const amps=chosen.filter(s=>/amp:/.test(s.tag));
@@ -244,9 +249,35 @@ function buildWarns(chosen){
   return out.join("")||`<div class="g">✓ sem alertas</div>`;
 }
 
-["atk","critRate","critDmg"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{renderTable();renderLoadouts();}));
+const STAT_IDS=["atk","critRate","critDmg","mast","lvl"];
+function saveStats(){ try{const o={};STAT_IDS.forEach(id=>o[id]=document.getElementById(id).value);localStorage.setItem("sxs_stats",JSON.stringify(o));}catch(e){} }
+function loadStats(){ try{const s=localStorage.getItem("sxs_stats"); if(s){const o=JSON.parse(s);STAT_IDS.forEach(id=>{if(o[id]!=null)document.getElementById(id).value=o[id];});}}catch(e){} }
+STAT_IDS.forEach(id=>document.getElementById(id).addEventListener("input",()=>{saveStats();renderTable();renderLoadouts();}));
 
-load(); renderFilters(); renderTable(); renderLoadouts();
+function exportData(){
+  const stats={}; STAT_IDS.forEach(id=>stats[id]=document.getElementById(id).value);
+  const blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),stats,skills,picks:pickState},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="sxs-stats-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+}
+function importData(input){
+  const f=input.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(Array.isArray(d.skills)){skills=d.skills; save();}
+      if(d.picks){pickState=d.picks; savePicks();}
+      if(d.stats){STAT_IDS.forEach(id=>{if(d.stats[id]!=null)document.getElementById(id).value=d.stats[id];}); saveStats();}
+      renderTable(); renderLoadouts();
+      alert("Dados importados!");
+    }catch(err){ alert("Arquivo inválido: "+err.message); }
+    input.value="";
+  };
+  r.readAsText(f);
+}
+
+load(); loadPicks(); loadStats(); renderFilters(); renderTable(); renderLoadouts();
 </script>
 </body>
 </html>
