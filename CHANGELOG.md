@@ -2,6 +2,11 @@
 
 Formato baseado em "Keep a Changelog".
 
+## [1.4.0] — 2026-12-27
+### Adicionado
+- Aviso **"Nova atualização disponível!"** com botão Recarregar, quando sai versão nova com o app
+  aberto ou quando o navegador ainda está com a antiga guardada.
+
 ## [1.3.0] — 2026-12-27
 ### Adicionado
 - **Login com Google**: atributos, skills e setups ficam na conta e aparecem iguais no PC e no

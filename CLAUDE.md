@@ -35,6 +35,8 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
   o que aparece na tela. Skill nova em `DEFAULT_SKILLS` precisa de entrada em `SKILLS_EN`.
 - Texto que vem do usuário ou de arquivo passa por `esc()` antes de ir pro HTML.
 - Até 820px a tabela vira cartões (só CSS). Versão: `VERSAO` no `index.html` + `CHANGELOG.md`.
+- **Suba a `VERSAO` em toda mudança que vai pro site** (formato `1.2.3`): é ela que dispara o aviso
+  "Nova atualização disponível!" (`checaVersao()`) pra quem está com a versão antiga.
 
 ## Fórmulas (fonte da verdade do cálculo)
 - `critMult = 1 + (critRate/100) × (critDmg/100)`

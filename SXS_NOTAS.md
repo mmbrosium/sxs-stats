@@ -63,10 +63,11 @@ estoura a tela). Tem que funcionar bem no celular.
 - `zeroluck.gg`: fechou.
 
 ## Onde paramos (27/12/2026)
-v1.3.0 no branch `claude/epic-johnson-swkn5d` (falta juntar na `main` pra aparecer no site).
+v1.3.0 (login) juntada na `main` pelo PR 1. v1.4.0 (aviso de atualização, pedido do criador, igual
+ao GatoLand e ao Ônibus) no branch `claude/epic-johnson-swkn5d`.
 As contas não mudaram: os totais dos setups são iguais aos da v1.1.
 Projeto Firebase `sxs-stats` criado (plano Spark, sem Analytics e sem Gemini). Domínio
-`mmbrosium.github.io` autorizado, Firestore criado e regras publicadas (27/12). **Falta confirmar:**
-provedor Google ativado e login real no site publicado. Sincronização e regras testadas no emulador; a janela
+`mmbrosium.github.io` autorizado, Firestore criado e regras publicadas (27/12). Provedor
+Google ativado. **Falta confirmar:** login real no site publicado. Sincronização e regras testadas no emulador; a janela
 de login do Google só dá pra testar no site publicado.
 Próximo: valores por nível (esperando prints) e relíquias.
