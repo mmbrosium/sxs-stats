@@ -26,6 +26,15 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 - `element` = `phys | fogo | vento | trevas | agua | luz | buff`.
 - `tag` com prefixo `amp:` marca skills de amplificação/utilidade (viram ▲ verde e entram nos avisos).
 
+## Estrutura do app
+- **Abas** por hash (`#calc`, `#setups`, `#dados`): bloco `data-tab` + link no `<nav>`.
+- **Idiomas:** `TXT.pt` e `TXT.en` com as mesmas chaves; `t("chave")` no JS, `data-i18n` no HTML.
+  Texto novo entra sempre nos dois.
+- **Skills são salvas em português** (o nome é o que liga a skill ao setup). `SKILLS_EN` só traduz
+  o que aparece na tela. Skill nova em `DEFAULT_SKILLS` precisa de entrada em `SKILLS_EN`.
+- Texto que vem do usuário ou de arquivo passa por `esc()` antes de ir pro HTML.
+- Até 820px a tabela vira cartões (só CSS). Versão: `VERSAO` no `index.html` + `CHANGELOG.md`.
+
 ## Fórmulas (fonte da verdade do cálculo)
 - `critMult = 1 + (critRate/100) × (critDmg/100)`
 - `danoPorUso = (pct × ATK + flat) × critMult`
@@ -61,5 +70,5 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
   (faltam números: Choque Flamejante, Turbina de Lâminas, Maestria de Ataque + taxa de crítico real).
 
 ## Convenções
-- Tudo em **pt-BR**, tom direto e informal. Sem framework, sem passo de build.
+- App em **pt-BR e inglês**; commits e notas em pt-BR, tom direto e informal. Sem framework, sem passo de build.
 - Ao mexer no `index.html`, manter o estilo: dark, compacto, tabela editável, sem libs externas.

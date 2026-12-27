@@ -26,7 +26,7 @@ estoura a tela). Tem que funcionar bem no celular.
 - Dados da comunidade: usar como referência, com crédito, conferindo no jogo.
 
 ## Fila de pedidos
-1. Base nova: abas, layout de celular e PT/EN.
+1. ~~Base nova: abas, layout de celular e PT/EN.~~ Feito na v1.2.0.
 2. Login e nuvem (o criador cria o projeto no Firebase e manda o `firebaseConfig`).
 3. **Valores automáticos por nível**: escolhe o nível/estrela da skill e o app preenche % e fixo;
    edição manual continua possível.
@@ -45,6 +45,8 @@ estoura a tela). Tem que funcionar bem no celular.
 - **Fora do padrão, conferir no jogo:** Combo do Leão (15.788), Lâmina da Perdição (17.174),
   Garra de Assura (1.203; fixo 481 parece faltar um dígito) e Investida Relâmpago (marcada como
   Mítico máx, mas com proporção de Mítico 0★). Pode ser só nível de skill diferente.
+- **Golpe de Fogo (Fire Slash):** está como alvo único; o Prydwen diz área 3×2. Puxão Gravitacional
+  está com recarga 1; no Prydwen aparece sem recarga. Conferir no jogo.
 - **Falta:** quanto o fixo sobe por **nível**. Nenhuma fonte lida traz o número; precisa de prints
   da mesma skill em níveis diferentes.
 - **Dano crítico:** o app trata 150% como bônus (crítico = 2,5×). Um guia da comunidade diz que o
@@ -61,4 +63,6 @@ estoura a tela). Tem que funcionar bem no celular.
 - `zeroluck.gg`: fechou.
 
 ## Onde paramos (27/12/2026)
-Projeto migrado do chat para o Claude Code. Histórico criado; o app ainda não mudou desde a v1.1.
+v1.2.0 no branch `claude/epic-johnson-swkn5d` (falta juntar na `main` pra aparecer no site).
+As contas não mudaram: os totais dos setups são iguais aos da v1.1.
+Próximo: login (esperando o projeto no Firebase) e valores por nível (esperando prints).
