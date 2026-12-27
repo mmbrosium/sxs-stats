@@ -2,6 +2,14 @@
 
 Formato baseado em "Keep a Changelog".
 
+## [1.4.1] — 2026-12-27
+### Adicionado
+- **Upload** e **Download** em JSON fixos no topo, em todas as abas. O Upload mostra o que tem no
+  arquivo e pede confirmação antes de trocar os dados.
+- Aba **"Como usar"**, que abre sozinha na primeira visita, no PC e no celular.
+- Formato do arquivo numerado, pra arquivo antigo continuar abrindo nas próximas versões. App
+  desatualizado não sobrescreve conta salva por versão mais nova.
+
 ## [1.4.0] — 2026-12-27
 ### Adicionado
 - Aviso **"Nova atualização disponível!"** com botão Recarregar, quando sai versão nova com o app

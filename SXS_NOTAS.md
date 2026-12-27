@@ -22,6 +22,10 @@ estoura a tela). Tem que funcionar bem no celular.
 - Caminho proposto e aceito: **login com Google via Firebase** (Auth + Firestore). Sem login, continua salvando no
   navegador. ID do jogo, se entrar, é campo do perfil, não serve de login.
 - **PT e EN**: português é a língua em que ele joga; inglês é a principal da comunidade.
+- **Versão x.y.z** (27/12): **x** = mudança grande, o app muda de cara; **y** = mudança pequena;
+  **z** = microajuste, visual ou hotfix, normalmente até 10, podendo ir até 99. Não inflar número.
+- **Upload e Download em JSON fixos no topo**, nesta e nas próximas versões.
+- Quem abre do zero encontra o "Como usar". Em aberto: junto com o exemplo (Berserk 82) ou vazio.
 - Manter histórico no padrão dos outros projetos (este arquivo + `CHANGELOG.md`).
 - Dados da comunidade: usar como referência, com crédito, conferindo no jogo.
 
@@ -64,7 +68,8 @@ estoura a tela). Tem que funcionar bem no celular.
 
 ## Onde paramos (27/12/2026)
 v1.3.0 (login) juntada na `main` pelo PR 1. v1.4.0 (aviso de atualização, pedido do criador, igual
-ao GatoLand e ao Ônibus) no branch `claude/epic-johnson-swkn5d`.
+ao GatoLand e ao Ônibus) e v1.4.1 (Upload, Download e
+"Como usar") no branch `claude/epic-johnson-swkn5d`, fora do site.
 As contas não mudaram: os totais dos setups são iguais aos da v1.1.
 Projeto Firebase `sxs-stats` criado (plano Spark, sem Analytics e sem Gemini). Domínio
 `mmbrosium.github.io` autorizado, Firestore criado e regras publicadas (27/12). Provedor
