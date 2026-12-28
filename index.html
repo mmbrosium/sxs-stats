@@ -55,6 +55,14 @@
   #fSkill h2{margin:0}
   #fSkill .controls{flex-direction:row;margin:4px 0 0}
   #fSkill .controls .primary{flex:1}
+  details{border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin-top:10px}
+  summary{cursor:pointer;padding:12px 14px;font-weight:600}
+  .doc{padding:0 14px 14px;max-width:75ch}
+  .doc h3{font-size:14px;margin:16px 0 4px}
+  .doc p,.doc ul{margin:0 0 8px;color:var(--dim)}
+  .doc ul{padding-left:20px} .doc b{color:var(--txt)} .doc a{color:var(--acc2)}
+  .linhacfg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .linhacfg .filterbtns{margin:0}
   .so-cel{display:none}
   #ajudaIntro{margin:0 0 14px}
   #btnConta{white-space:nowrap;font-weight:600}
@@ -178,7 +186,7 @@
     <a href="#calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span data-i18n="tabCalc"></span></a>
     <a href="#setups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span data-i18n="tabSetups"></span></a>
     <a href="#ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/></svg><span data-i18n="tabHelp"></span></a>
-    <a href="#dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span data-i18n="tabData"></span></a>
+    <a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="tabAbout"></span></a>
   </nav>
   <div class="arq">
     <button type="button" onclick="escolheArquivo()" data-i18n-label="upload" data-i18n-title="uploadTip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span data-i18n="upload"></span></button>
@@ -248,13 +256,13 @@
         <li><h3 data-i18n="g2t"></h3><p data-i18n="g2"></p><a href="#calc" data-i18n="goCalc"></a></li>
         <li><h3 data-i18n="g3t"></h3><p data-i18n="g3"></p><a href="#setups" data-i18n="goSetups"></a></li>
         <li><h3 data-i18n="g4t"></h3><p data-i18n="g4"></p></li>
-        <li><h3 data-i18n="g5t"></h3><p data-i18n="g5"></p><a href="#dados" data-i18n="goData"></a></li>
+        <li><h3 data-i18n="g5t"></h3><p data-i18n="g5"></p><a href="#sobre" data-i18n="goData"></a></li>
         <li><h3 data-i18n="g6t"></h3><p data-i18n="g6"></p></li>
       </ol>
     </section>
   </div>
 
-  <div data-tab="dados" hidden>
+  <div data-tab="sobre" hidden>
     <section class="panel" id="conta">
       <h2 data-i18n="accTitle"></h2>
       <p id="contaTxt" style="margin:0"></p>
@@ -266,9 +274,13 @@
         <button type="button" id="btnApagar" data-i18n="delAcc" hidden></button>
       </div>
       <p class="note" data-i18n="accNote"></p>
+      <p class="note" id="aceite" data-i18n="accTerms"></p>
     </section>
     <section class="panel">
-      <h2 data-i18n="dataTitle"></h2>
+      <h2 data-i18n="cfgTitle"></h2>
+      <div class="linhacfg"><span data-i18n="langLabel"></span>
+        <div class="filterbtns"><button type="button" data-lang="pt">Português</button><button type="button" data-lang="en">English</button></div>
+      </div>
       <p class="note" data-i18n="dataNote"></p>
       <div class="controls">
         <button type="button" onclick="carregaExemplo()" data-i18n="loadEx"></button>
@@ -279,6 +291,8 @@
       <h2 data-i18n="aboutTitle"></h2>
       <p class="note" data-i18n="aboutNote"></p>
       <p class="note"><span data-i18n="version"></span> <span id="versao"></span></p>
+      <details id="privacidade"><summary data-i18n="privTitle"></summary><div class="doc" data-i18n="priv"></div></details>
+      <details id="termos"><summary data-i18n="termsTitle"></summary><div class="doc" data-i18n="terms"></div></details>
     </section>
   </div>
 </main>
@@ -323,7 +337,7 @@
 </dialog>
 
 <script>
-const VERSAO="1.4.1";
+const VERSAO="1.5.0";
 
 /* ---------- dados do jogo ---------- */
 const DEFAULT_SKILLS = [
@@ -385,7 +399,7 @@ const SETUPS = [
 /* ---------- textos (PT / EN): toda chave existe nos dois ---------- */
 const TXT = {
  pt:{
-  nav:"Seções", langLabel:"Idioma", tabCalc:"Calculadora", tabSetups:"Setups", tabData:"Dados",
+  nav:"Seções", langLabel:"Idioma", tabCalc:"Calculadora", tabSetups:"Setups", tabAbout:"Sobre",
   attrTitle:"Atributos do personagem", atk:"Ataque", critRate:"Taxa de Crítico (%)", critDmg:"Dano Crítico (%)", mast:"Maestria Física", lvl:"Nível",
   critLine:"Multiplicador médio de crítico:",
   attrNote:"Dano = % × Ataque + fixo, vezes o crítico. Pra simular a Fúria Sangrenta, soma 40 na taxa de crítico. Maestria e nível ainda não entram na conta.",
@@ -405,7 +419,7 @@ const TXT = {
   area:"🧹 Área / Limpeza", areaRole:"Máximo de alvos",
   wCombo:"✓ Combo Símbolo → Impacto ativo (+60% no nuke)", wArmor:"⚠ {n} skills de quebra de armadura: não acumula, 1 basta",
   wElem:"⚠ elemental: {n} (inimigos resistem)", wLion:"⚠ Combo do Leão mira alvo aleatório: ruim com minions", wOk:"✓ sem alertas",
-  dataTitle:"Teus dados", dataNote:"Os botões Upload e Download, no topo, guardam e abrem uma cópia em arquivo. Aqui dá pra carregar o exemplo ou começar do zero.",
+  cfgTitle:"Configurações", dataNote:"Os botões Upload e Download, no topo, guardam e abrem uma cópia em arquivo. Aqui dá pra carregar o exemplo ou começar do zero.",
   accTitle:"Conta", signIn:"Entrar com Google", signInShort:"Entrar", signOut:"Sair", delAcc:"Apagar minha conta",
   accOut:"Entra com tua conta Google pra ver os mesmos dados no PC e no celular. Sem conta, tudo continua salvo só neste navegador.",
   accIn:"Conectado como {n}", accNote:"Na nuvem ficam só teus atributos, skills e setups, e o login guarda teu nome e e-mail do Google. Outros jogadores não têm acesso. Dá pra apagar quando quiser.",
@@ -430,10 +444,21 @@ const TXT = {
   resetAsk:"Apagar atributos, skills e setups e começar do zero? Se você estiver conectado, apaga da conta também.",
   imported:"Dados carregados!", badFile:"Esse arquivo não é do SxS Stats ou está danificado. Nada foi alterado.",
   aboutTitle:"Sobre", aboutNote:"Calculadora de dano e montador de build para Sword x Staff, feita por jogador, sem vínculo com o jogo. Exemplo: Berserk nível 82, em 27/12/2026. Nomes em inglês: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
+  accTerms:"Ao entrar, você concorda com a <a href=\"#privacidade\">privacidade</a> e os <a href=\"#termos\">termos de uso</a>.",
+  privTitle:"Privacidade", termsTitle:"Termos de uso",
+  priv:`<p>Atualizado em 28/12/2026. Resumo: o site guarda só o que precisa pra funcionar, não tem anúncio, não usa ferramenta de estatística e não vende dado nenhum.</p>
+<h3>Sem login</h3><p>Teus atributos, skills, setups e idioma ficam salvos só no teu navegador. O criador do site não vê nada disso.</p>
+<h3>Com login do Google</h3><ul><li><b>Do Google:</b> nome, e-mail, link da foto e um código da conta. Servem pra saber que é você. O site não recebe tua senha.</li><li><b>Do app:</b> atributos, skills, setups e a data em que foram salvos, pra aparecerem iguais nos teus aparelhos.</li></ul>
+<h3>Onde fica e quem vê</h3><p>Os dados da conta ficam no Firebase, serviço do Google, que pode guardar fora do Brasil. Outros jogadores não têm acesso. O criador do site consegue ver pelo painel do Firebase, e só usa isso pra manter o site e resolver problema.</p><p>O site fica no GitHub Pages e carrega o login do Google ao abrir, mesmo sem você entrar. Por isso GitHub e Google recebem dados técnicos do acesso, como o endereço IP. Vale a política de cada um: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> e <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>.</p>
+<h3>Por quanto tempo e como apagar</h3><ul><li><b>Conta:</b> fica até você apagar. Em Conta, "Apagar minha conta" remove o login e os dados da nuvem. Cópias de segurança do Google podem levar um tempo pra sumir.</li><li><b>Navegador:</b> em Configurações, "Apagar tudo" limpa atributos, skills e setups.</li><li><b>Levar embora:</b> o botão Download baixa tudo em JSON.</li></ul>
+<h3>Teus direitos</h3><p>Pela LGPD, você pode ver, corrigir, levar ou apagar teus dados, quase tudo direto no site. Pra outro pedido ou dúvida, abre uma mensagem no <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">GitHub do projeto</a>. Lá é público, então não escreve dado pessoal.</p>
+<h3>Mudanças</h3><p>Se isto mudar, a data lá em cima muda junto.</p>`,
+  terms:`<p>Atualizado em 28/12/2026. Usando o site, você concorda com o que está aqui.</p>
+<ul><li><b>Feito por fã.</b> O SxS Stats não tem vínculo com o jogo Sword x Staff nem com quem faz ele. Nomes e marcas são dos donos.</li><li><b>É de graça</b> e vem como está. Pode sair do ar, mudar ou ter erro.</li><li><b>Os números são estimativa.</b> As fórmulas vêm de teste e da comunidade e podem não bater com o jogo. Confere antes de gastar recurso.</li><li><b>Teus dados:</b> faz um Download de vez em quando. A gente cuida, mas não garante que nada se perca.</li><li><b>Usa numa boa:</b> não tenta entrar na conta dos outros, derrubar o site ou abusar do serviço. Conta que fizer isso pode ser removida.</li><li><b>Dúvida ou problema:</b> fala no <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">GitHub do projeto</a>.</li></ul>`,
   version:"Versão", updText:"Nova atualização disponível!", updGo:"Recarregar", updLater:"Agora não",
  },
  en:{
-  nav:"Sections", langLabel:"Language", tabCalc:"Calculator", tabSetups:"Setups", tabData:"Data",
+  nav:"Sections", langLabel:"Language", tabCalc:"Calculator", tabSetups:"Setups", tabAbout:"About",
   attrTitle:"Character stats", atk:"ATK", critRate:"Crit Rate (%)", critDmg:"Crit DMG (%)", mast:"Physical Mastery", lvl:"Level",
   critLine:"Average crit multiplier:",
   attrNote:"Damage = % × ATK + flat, times crit. To simulate Boiling Bloodlust, add 40 to Crit Rate. Mastery and level are not part of the math yet.",
@@ -453,7 +478,7 @@ const TXT = {
   area:"🧹 AoE / Clear", areaRole:"Most targets",
   wCombo:"✓ Sigil → Impact combo active (+60% on the nuke)", wArmor:"⚠ {n} armor break skills: they don't stack, 1 is enough",
   wElem:"⚠ elemental: {n} (enemies resist it)", wLion:"⚠ Lion Combo hits a random target: bad with minions", wOk:"✓ no warnings",
-  dataTitle:"Your data", dataNote:"The Upload and Download buttons at the top open and save a file copy. Here you can load the example or start from scratch.",
+  cfgTitle:"Settings", dataNote:"The Upload and Download buttons at the top open and save a file copy. Here you can load the example or start from scratch.",
   accTitle:"Account", signIn:"Sign in with Google", signInShort:"Sign in", signOut:"Sign out", delAcc:"Delete my account",
   accOut:"Sign in with your Google account to see the same data on your computer and phone. Without an account, everything stays saved only in this browser.",
   accIn:"Signed in as {n}", accNote:"The cloud only keeps your stats, skills and setups, and the login keeps your Google name and email. Other players can't access it. You can delete it anytime.",
@@ -478,6 +503,17 @@ const TXT = {
   resetAsk:"Erase stats, skills and setups and start from scratch? If you are signed in, they are erased from your account too.",
   imported:"Data loaded!", badFile:"This file is not from SxS Stats or is damaged. Nothing was changed.",
   aboutTitle:"About", aboutNote:"Damage calculator and build planner for Sword x Staff, made by a player, not affiliated with the game. Example: level 82 Berserker, as of 2026-12-27. English names: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
+  accTerms:"By signing in, you agree to the <a href=\"#privacidade\">privacy policy</a> and the <a href=\"#termos\">terms of use</a>.",
+  privTitle:"Privacy", termsTitle:"Terms of use",
+  priv:`<p>Updated on 2026-12-28. In short: the site keeps only what it needs to work, has no ads, uses no analytics and sells no data.</p>
+<h3>Without signing in</h3><p>Your stats, skills, setups and language are saved only in your browser. The site's creator sees none of it.</p>
+<h3>With Google sign-in</h3><ul><li><b>From Google:</b> name, email, photo link and an account code. They are used to know it's you. The site never receives your password.</li><li><b>From the app:</b> stats, skills, setups and the date they were saved, so they match across your devices.</li></ul>
+<h3>Where it is kept and who sees it</h3><p>Account data is kept in Firebase, a Google service, which may store it outside your country. Other players can't access it. The site's creator can see it in the Firebase console, and only uses that to run the site and fix problems.</p><p>The site is hosted on GitHub Pages and loads Google's sign-in when it opens, even if you don't sign in. So GitHub and Google receive technical access data, such as your IP address. Their own policies apply: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>.</p>
+<h3>How long, and how to delete</h3><ul><li><b>Account:</b> kept until you delete it. Under Account, "Delete my account" removes the login and the cloud data. Google's backup copies may take a while to disappear.</li><li><b>Browser:</b> under Settings, "Erase everything" clears stats, skills and setups.</li><li><b>Take it with you:</b> the Download button saves everything as JSON.</li></ul>
+<h3>Your rights</h3><p>You can see, correct, take or delete your data, almost all of it right on the site. For other requests or questions, open a message on the <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">project's GitHub</a>. It is public, so don't post personal data there.</p>
+<h3>Changes</h3><p>If this changes, the date at the top changes too.</p>`,
+  terms:`<p>Updated on 2026-12-28. By using the site, you agree to what is written here.</p>
+<ul><li><b>Fan-made.</b> SxS Stats is not affiliated with the game Sword x Staff or its makers. Names and trademarks belong to their owners.</li><li><b>It is free</b> and comes as is. It may go offline, change or have errors.</li><li><b>The numbers are estimates.</b> The formulas come from testing and the community and may not match the game. Check before spending resources.</li><li><b>Your data:</b> use Download now and then. We take care of it, but can't promise nothing is ever lost.</li><li><b>Play fair:</b> don't try to get into other people's accounts, take the site down or abuse the service. Accounts that do can be removed.</li><li><b>Questions or problems:</b> write on the <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">project's GitHub</a>.</li></ul>`,
   version:"Version", updText:"New update available!", updGo:"Reload", updLater:"Not now",
  }
 };
@@ -857,7 +893,7 @@ async function apaga(){
 $("btnEntrar").onclick=entra;
 $("btnSair").onclick=()=>fb.auth.signOut(fb.au);
 $("btnApagar").onclick=apaga;
-$("btnConta").onclick=()=>{ if(user) location.hash="dados"; else entra(); };
+$("btnConta").onclick=()=>{ if(user) location.hash="sobre"; else entra(); };
 
 function ouve(){
   parar=fb.fs.onSnapshot(ref,d=>{
@@ -900,7 +936,7 @@ function renderConta(){
   b.setAttribute("aria-label",user?t("accIn",quem):t("signIn"));
   $("contaTxt").textContent=user?t("accIn",quem):t("accOut");
   $("contaStatus").textContent=situ?t(situ,situN):"";
-  $("btnEntrar").hidden=!!user; $("btnEntrar").disabled=!fb;
+  $("aceite").hidden=!!user; $("btnEntrar").hidden=!!user; $("btnEntrar").disabled=!fb;
   $("btnSair").hidden=$("btnApagar").hidden=!user;
   $("btnResolver").hidden=!user||situ!=="stConf";
 }
@@ -930,11 +966,13 @@ setInterval(checaVersao,10*60e3);
 
 /* ---------- abas e início ---------- */
 function showTab(){
-  const tabs=[...document.querySelectorAll("[data-tab]")];
-  const id=tabs.some(x=>x.dataset.tab===location.hash.slice(1))?location.hash.slice(1):primeiraVez?"ajuda":"calc";
+  const tabs=[...document.querySelectorAll("[data-tab]")], h=location.hash.slice(1);
+  const doc=["privacidade","termos"].includes(h)&&$(h); // link direto pros textos do Sobre (#dados é o nome antigo)
+  const id=doc||h==="dados"?"sobre":tabs.some(x=>x.dataset.tab===h)?h:primeiraVez?"ajuda":"calc";
   tabs.forEach(x=>x.hidden=x.dataset.tab!==id);
   document.querySelectorAll("nav a").forEach(a=>{ if(a.hash==="#"+id) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   scrollTo(0,0);
+  if(doc){ doc.open=true; scrollTo(0,doc.getBoundingClientRect().top+scrollY-80); }
 }
 function renderAll(){
   document.documentElement.lang=lang==="en"?"en":"pt-BR";

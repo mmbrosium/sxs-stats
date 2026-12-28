@@ -32,18 +32,19 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 ## Estrutura do app
 - **Arquivo e nuvem usam o mesmo formato** (`normal()`, `FORMATO`, `migra()`): o passo a passo pra
   guardar um dado novo está no comentário acima do `FORMATO`. Arquivo antigo tem que sempre abrir.
-- **Abas** por hash (`#calc`, `#setups`, `#ajuda`, `#dados`): bloco `data-tab` + link no `<nav>`.
+- **Abas** por hash (`#calc`, `#setups`, `#ajuda`, `#sobre`): bloco `data-tab` + link no `<nav>`.
 - **Idiomas:** `TXT.pt` e `TXT.en` com as mesmas chaves; `t("chave")` no JS, `data-i18n` no HTML.
   Texto novo entra sempre nos dois.
 - **Skills são salvas em português** (o nome é o que liga a skill ao setup). `SKILLS_EN` só traduz
   o que aparece na tela. Skill nova em `DEFAULT_SKILLS` precisa de entrada em `SKILLS_EN`.
+- **Mudou o que o site coleta, guarda ou carrega de fora?** Atualiza `priv` nos dois idiomas, com a data.
 - Texto que vem do usuário ou de arquivo passa por `esc()` antes de ir pro HTML.
 - Até 820px a tabela vira cartões (só CSS). Versão: `VERSAO` no `index.html` + `CHANGELOG.md`.
 - **Suba a `VERSAO` em toda mudança que vai pro site** (regra do `x.y.z` no `SXS_NOTAS.md`): é ela que dispara o aviso
   "Nova atualização disponível!" (`checaVersao()`) pra quem está com a versão antiga.
 
 ## Fórmulas (fonte da verdade do cálculo)
-- `critMult = 1 + (critRate/100) × (critDmg/100)`
+- `critMult = 1 + (critRate/100) × (critDmg/100)` — o Dano Crítico da tela do jogo já é o bônus (base 50%)
 - `danoPorUso = (pct × ATK + flat) × critMult`
 - `danoPorTurno = danoPorUso / (cd + 1)`  ← proxy de frequência de disparo
 - Totais de setup = soma do `danoPorTurno` dos 4 slots (comparativo, não DPS absoluto).

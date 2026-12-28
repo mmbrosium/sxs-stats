@@ -2,6 +2,11 @@
 
 Formato baseado em "Keep a Changelog".
 
+## [1.5.0] — 2026-12-28
+### Adicionado
+- Aba **Sobre** (no lugar de Dados): conta, configurações, privacidade e termos de uso, em português
+  e inglês. Links diretos: `#privacidade` e `#termos`.
+
 ## [1.4.1] — 2026-12-27
 ### Adicionado
 - **Upload** e **Download** em JSON fixos no topo, em todas as abas. O Upload mostra o que tem no

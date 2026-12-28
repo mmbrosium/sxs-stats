@@ -54,10 +54,49 @@ estoura a tela). Tem que funcionar bem no celular.
   está com recarga 1; no Prydwen aparece sem recarga. Conferir no jogo.
 - **Falta:** quanto o fixo sobe por **nível**. Nenhuma fonte lida traz o número; precisa de prints
   da mesma skill em níveis diferentes.
-- **Dano crítico:** o app trata 150% como bônus (crítico = 2,5×). Um guia da comunidade diz que o
-  crítico padrão é 150% do dano normal (1,5×). Se for isso, o app infla o crítico. Conferir.
+- **Dano crítico (resolvido 28/12):** é bônus. A tela do jogo mostra base 50% e total 78,3%, então o
+  crítico bate 1,783×. A fórmula do app está certa; o **150% do exemplo é que está errado** (corrigir
+  junto com o Perfil). Só muda o valor absoluto, não a ordem das skills.
 - O +60% do Símbolo → Impacto e o dano real do Desabamento não entram no total do setup.
-- Maestria Física não entra no cálculo: falta saber a fórmula.
+- Maestria Física "aumenta o dano físico causado"; a Elemental, o dano elemental (texto do jogo, via
+  gacha.gg). Falta a fórmula, por isso não entram no cálculo.
+
+## Plano combinado (28/12/2026)
+- **1.6.0 Perfil:** janela de classe + janela de atributos (gerais e detalhes por fonte). Os atributos
+  saem da Calculadora, que mostra só um resumo.
+- **1.7.0 Coleção de técnicas e amuletos** em gavetas: todos na tela, claro = tem, escuro = não tem,
+  clicar alterna. Apagar guarda os números. Setup só mostra o que a pessoa tem.
+  Ficha: nome, tipo, nível, estrelas, o que faz (etiquetas), recarga, dano, descrição, desenho do efeito.
+- **1.8.0 Relíquias** no mesmo esquema; ter já conta, display dá +20%.
+- O geral do jogo **é a soma das fontes** (conferido): a conta usa o geral, os detalhes só explicam.
+- Atributo sem fórmula conhecida é guardado, mas o app avisa que não entra na conta.
+
+### Classes (gacha.gg)
+- Guerreiro → **Duelista** → Berserker → Conqueror → Ravager → Marauder → Doomreaver
+- Guerreiro → **Cavaleiro** → Paladin → Guardian → Templar → Justicar → Vindicator
+- Mago → **Feiticeiro** (Sorcerer) → Archmage → Destroyer → Magister → Arcanarch → Thaumaturge
+- Mago → **Sábio** (Sage) → Arcanist → Dominator → Prophet → Hierarch → Demiurge
+
+### Atributos do criador, nível 85 (ditados em 28/12)
+| Fonte | ATK | DEF | HP | VEL | Outros |
+|---|---|---|---|---|---|
+| **Geral** | 48,4k | 37,4k | 179k | 33,4k | crít 22%, dano crít 78,3%, res crít 10%, bloqueio 11,9%, efic. bloqueio 100%, precisão 3,86%, aum. dano 10,9%, res dano 3,55%, cura 0%, PvE +4%, res PvE 4%, acerto efeito 0%, res efeito 399, maestria elem. 5,49k, res elem. 9,5k, maestria fís. 688, res fís. 2,69k |
+| Personagem | 5,83k | 5,83k | 29,1k | 4,66k | dano crít 50%, efic. bloqueio 100% |
+| Classe | 2,45k | 2,09k | 11,5k | 1,89k | crít 15% |
+| Companheiro | 5,75k | 4,58k | 22,5k | 3,54k | aum. dano 4%, res dano 3% |
+| Equipamento | 15,6k | 12,9k | 46,7k | 12,5k | crít 4,65%, dano crít 19,3%, res crít 7,65%, bloqueio 11,9%, precisão 3,86%, maestria elem. 5,04k, res elem. 8,9k, maestria fís. 688, res fís. 2,42k |
+| Relíquia | 9,01k | 3,79k | 23,4k | 4,45k | res efeito 399, dano crít 9%, aum. dano 5,8%, maestria elem. 448, res elem. 598, res fís. 268, afinidades e égides |
+| Prato | 723 | 477 | 5,12k? | 318 | |
+| Mapa | 1,39k | 250 | 7,15k? | 310 | crít 2,4%, res crít 2,4%, PvE +3%, res PvE 3% |
+| Phantom | 7,22k | 7,23k | 34,1k | 5,61k | aum. dano 1,1%, res dano 0,55% |
+| Guilda | 217 | | | | |
+| Visual | 217 | 204 | 1,02k | 115 | PvE +1%, res PvE 1% |
+
+- Afinidades: vento 1,44k · água 889 ou 899? · fogo 1,5k (só citado na relíquia) · luz 2,49k · trevas 1,37k.
+- Égides: vento 1,02k · água 786 · fogo 1,04k · luz 1,27k · trevas 854.
+- **Conferir:** o HP das fontes soma 180,6k contra 179k (suspeito: HP do prato ou do mapa).
+- **Atenção:** o equipamento tem 5,04k de maestria elemental e só 688 de física, o contrário do que a
+  build física pede.
 
 ## Fontes (acesso liberado no ambiente `sxs-stats`)
 - Relíquias especiais: planilha do QY Maple, aba "Relic Special Stats" (gid 1227676989). Dá pra ler
@@ -69,8 +108,8 @@ estoura a tela). Tem que funcionar bem no celular.
 
 ## Onde paramos (27/12/2026)
 v1.3.0 (login) juntada na `main` pelo PR 1. v1.4.0 (aviso de atualização, pedido do criador, igual
-ao GatoLand e ao Ônibus) e v1.4.1 (Upload, Download e
-"Como usar") no branch `claude/epic-johnson-swkn5d`, fora do site.
+ao GatoLand e ao Ônibus) , v1.4.1 (começo
+vazio, Upload, Download, "Como usar") e v1.5.0 (Sobre) no PR 2, esperando o merge.
 As contas não mudaram: os totais dos setups são iguais aos da v1.1.
 Projeto Firebase `sxs-stats` criado (plano Spark, sem Analytics e sem Gemini). Domínio
 `mmbrosium.github.io` autorizado, Firestore criado e regras publicadas (27/12). Provedor
