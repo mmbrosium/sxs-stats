@@ -2,6 +2,18 @@
 
 Formato baseado em "Keep a Changelog".
 
+## [1.6.0] — 2026-12-28
+### Adicionado
+- Aba **Perfil**: classe (Guerreiro ou Mago, subclasse e evolução), nível e os 31 atributos do jogo.
+- **Detalhes por fonte** (personagem, classe, companheiro, equipamento, relíquia, prato, mapa,
+  Fantomon, guilda e visual), com conferência da soma contra os gerais.
+- Os campos aceitam `48400`, `48,4k` e `48,4 mil`.
+
+### Mudado
+- Os atributos saíram da Calculadora, que agora mostra um resumo.
+- O exemplo usa os atributos do nível 85, com Dano Crítico de 78,3% (os 150% estavam errados).
+- Arquivo e nuvem no formato 2. Arquivo antigo continua abrindo.
+
 ## [1.5.0] — 2026-12-28
 ### Adicionado
 - Aba **Sobre** (no lugar de Dados): conta, configurações, privacidade e termos de uso, em português

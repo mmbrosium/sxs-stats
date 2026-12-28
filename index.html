@@ -63,6 +63,20 @@
   .doc ul{padding-left:20px} .doc b{color:var(--txt)} .doc a{color:var(--acc2)}
   .linhacfg{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .linhacfg .filterbtns{margin:0}
+  .opcs{display:flex;gap:8px;flex-wrap:wrap}
+  .opcs button{padding:9px 14px;font-weight:600}
+  .opcs button[aria-pressed=true]{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+  .passo{margin-top:14px} .passo>span{display:block;font-size:12px;color:var(--dim);margin-bottom:5px}
+  .corpo{padding:2px 14px 14px}
+  summary .r{float:right;color:var(--dim);font-weight:400;font-size:12px}
+  .corpo input{background:var(--panel)}
+  .corpo .controls select{max-width:100%}
+  .conta-sim{color:var(--good)}
+  .soma{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr 22px;gap:7px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+  .soma>:not(:nth-child(4n+1)){text-align:right}
+  .soma .cab{color:var(--dim);font-size:12px}
+  .resumo{display:flex;flex-wrap:wrap;gap:10px 26px}
+  .resumo span{color:var(--dim);font-size:12px} .resumo b{display:block;color:var(--txt);font-size:16px}
   .so-cel{display:none}
   #ajudaIntro{margin:0 0 14px}
   #btnConta{white-space:nowrap;font-weight:600}
@@ -121,7 +135,8 @@
   .w{color:var(--warn)} .g{color:var(--good)}
 
   button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
-  button:hover{border-color:var(--acc)}
+  .botao{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:9px 14px;font-size:13px;font-weight:600;text-decoration:none}
+  button:hover,.botao:hover{border-color:var(--acc)}
   button.primary{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:600}
   .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .filterbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -132,8 +147,8 @@
 
   @media(min-width:821px) and (max-width:1100px){.scroll{overflow-x:auto}}
 
-  @media(max-width:1100px){.arq span{display:none} .top{gap:10px}}
-  @media(min-width:821px) and (max-width:1000px){nav svg{display:none}}
+  @media(max-width:1220px){.arq span{display:none}}
+  @media(min-width:821px) and (max-width:1220px){nav svg{display:none} nav a{padding:8px 9px} .top{gap:10px}}
 
   /* celular: abas embaixo e cada skill vira um cartão */
   @media(max-width:820px){
@@ -158,6 +173,7 @@
     .loadouts{grid-template-columns:1fr}
     /* 16px evita o zoom automático do iPhone ao tocar no campo */
     .stat input,select,td input{font-size:16px}
+    #pfNivel input{max-width:none}
     .filterbtns button,.controls button{padding:10px 14px;font-size:13px}
     .lo select{padding:10px 8px}
     .sortm{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--dim);font-size:13px}
@@ -177,16 +193,18 @@
     td input,td input.name{width:100%;text-align:left;border-color:var(--line);background:var(--panel);padding:7px 8px}
     td input.name{font-weight:600}
   }
+  @media(max-width:360px){nav a{font-size:11px;padding:6px 0;letter-spacing:-.2px}}
 </style>
 </head>
 <body>
 <header><div class="top">
   <h1>SxS <span>Stats</span></h1>
   <nav data-i18n-label="nav">
+    <a href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="tabProfile"></span></a>
     <a href="#calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span data-i18n="tabCalc"></span></a>
     <a href="#setups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span data-i18n="tabSetups"></span></a>
     <a href="#ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/></svg><span data-i18n="tabHelp"></span></a>
-    <a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span data-i18n="tabAbout"></span></a>
+    <a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span data-i18n="tabAbout"></span></a>
   </nav>
   <div class="arq">
     <button type="button" onclick="escolheArquivo()" data-i18n-label="upload" data-i18n-title="uploadTip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span data-i18n="upload"></span></button>
@@ -201,18 +219,26 @@
 </div></header>
 <main>
 
-  <div data-tab="calc">
+  <div data-tab="perfil" hidden>
+    <section class="panel">
+      <h2 data-i18n="classTitle"></h2>
+      <div id="pfClasse"></div>
+      <div class="passo stat" id="pfNivel"><label for="lvl" data-i18n="lvl"></label><input id="lvl" data-a="lvl" type="text" inputmode="numeric" autocomplete="off" style="max-width:130px"></div>
+    </section>
     <section class="panel">
       <h2 data-i18n="attrTitle"></h2>
-      <div class="stats-grid">
-        <div class="stat"><label for="atk" data-i18n="atk"></label><input id="atk" type="number" inputmode="decimal"></div>
-        <div class="stat"><label for="critRate" data-i18n="critRate"></label><input id="critRate" type="number" inputmode="decimal"></div>
-        <div class="stat"><label for="critDmg" data-i18n="critDmg"></label><input id="critDmg" type="number" inputmode="decimal"></div>
-        <div class="stat"><label for="mast" data-i18n="mast"></label><input id="mast" type="number" inputmode="decimal"></div>
-        <div class="stat"><label for="lvl" data-i18n="lvl"></label><input id="lvl" type="number" inputmode="numeric"></div>
-      </div>
+      <div class="filterbtns" id="pfVista"></div>
+      <div id="pfAttr"></div>
+    </section>
+  </div>
+
+  <div data-tab="calc">
+    <section class="panel">
+      <h2 data-i18n="calcChar"></h2>
+      <div class="resumo" id="resumo"></div>
       <div class="critline"><span data-i18n="critLine"></span> <b id="critMultOut"></b></div>
       <p class="note" data-i18n="attrNote"></p>
+      <div class="controls"><a class="botao" href="#perfil" data-i18n="goProfile"></a></div>
     </section>
 
     <section class="panel">
@@ -252,7 +278,7 @@
       <p id="ajudaIntro" data-i18n="helpIntro"></p>
       <div class="controls" style="margin:0 0 16px"><button type="button" onclick="carregaExemplo()" data-i18n="loadEx"></button></div>
       <ol class="guia">
-        <li><h3 data-i18n="g1t"></h3><p data-i18n="g1"></p><a href="#calc" data-i18n="goCalc"></a></li>
+        <li><h3 data-i18n="g1t"></h3><p data-i18n="g1"></p><a href="#perfil" data-i18n="goProfile"></a></li>
         <li><h3 data-i18n="g2t"></h3><p data-i18n="g2"></p><a href="#calc" data-i18n="goCalc"></a></li>
         <li><h3 data-i18n="g3t"></h3><p data-i18n="g3"></p><a href="#setups" data-i18n="goSetups"></a></li>
         <li><h3 data-i18n="g4t"></h3><p data-i18n="g4"></p></li>
@@ -337,7 +363,7 @@
 </dialog>
 
 <script>
-const VERSAO="1.5.0";
+const VERSAO="1.6.0";
 
 /* ---------- dados do jogo ---------- */
 const DEFAULT_SKILLS = [
@@ -389,26 +415,77 @@ const SKILLS_EN = {
 };
 
 // O app começa vazio. DEFAULT_SKILLS, os picks abaixo e estes atributos são o "Carregar exemplo".
-const EXEMPLO_STATS={atk:44000,critRate:25,critDmg:150,mast:0,lvl:82};
+const EXEMPLO_STATS={cls:"guerreiro.duelista.berserker",lvl:85,atk:48400,def:37400,hp:179000,spd:33400,
+  critRate:22,critDmg:78.3,critRes:10,block:11.9,blockEff:100,prec:3.86,dmg:10.9,dmgRes:3.55,heal:0,pve:4,pveRes:4,effHit:0,effRes:399,
+  mastEl:5490,resEl:9500,mast:688,resFis:2690,afVento:1440,afAgua:889,afFogo:1500,afLuz:2490,afTrevas:1370,
+  egVento:1020,egAgua:786,egFogo:1040,egLuz:1270,egTrevas:854,det:{
+  personagem:{atk:5830,def:5830,hp:29100,spd:4660,critDmg:50,blockEff:100},
+  classe:{atk:2450,def:2090,hp:11500,spd:1890,critRate:15},
+  companheiro:{atk:5750,def:4580,hp:22500,spd:3540,dmg:4,dmgRes:3},
+  equipamento:{atk:15600,def:12900,hp:46700,spd:12500,critRate:4.65,critDmg:19.3,critRes:7.65,block:11.9,prec:3.86,mastEl:5040,resEl:8900,mast:688,resFis:2420},
+  reliquia:{atk:9010,def:3790,hp:23400,spd:4450,critDmg:9,dmg:5.8,effRes:399,mastEl:448,resEl:598,resFis:268,
+    afVento:1440,afAgua:889,afFogo:1500,afLuz:2490,afTrevas:1370,egVento:1020,egAgua:786,egFogo:1040,egLuz:1270,egTrevas:854},
+  prato:{atk:723,def:477,hp:5120,spd:318},
+  mapa:{atk:1390,def:250,hp:7150,spd:310,critRate:2.4,critRes:2.4,pve:3,pveRes:3},
+  fantomon:{atk:7220,def:7230,hp:34100,spd:5610,dmg:1.1,dmgRes:0.55},
+  guilda:{atk:217},
+  visual:{atk:217,def:204,hp:1020,spd:115,pve:1,pveRes:1},
+}};
+const ANTIGO_STATS={atk:44000,critRate:25,critDmg:150,mast:0,lvl:82}; // o que vinha preenchido até a 1.3.0
 const SETUPS = [
   {id:"boss", picks:["Símbolo Fragmentador","Impacto Pesado","Investida Relâmpago","Desabamento da Montanha"]},
   {id:"padrao", picks:["Espada Pôr do Sol","Investida Relâmpago","Impacto Pesado","Ataque em Salto"]},
   {id:"area", picks:["Espada Pôr do Sol","Golpe Giratório","Corte Quadrante","Investida Relâmpago"]},
 ];
 
+/* ---------- perfil: classes, atributos e fontes ---------- */
+// [id, português, inglês, próximas]. Evoluções sem nome oficial em português ficam em inglês.
+const evo=(...n)=>n.map(x=>[x.toLowerCase(),x,x]);
+const CLASSES=[
+  ["guerreiro","Guerreiro","Warrior",[
+    ["duelista","Duelista","Duelist",evo("Berserker","Conqueror","Ravager","Marauder","Doomreaver")],
+    ["cavaleiro","Cavaleiro","Knight",evo("Paladin","Guardian","Templar","Justicar","Vindicator")]]],
+  ["mago","Mago","Mage",[
+    ["feiticeiro","Feiticeiro","Sorcerer",evo("Archmage","Destroyer","Magister","Arcanarch","Thaumaturge")],
+    ["sabio","Sábio","Sage",evo("Arcanist","Dominator","Prophet","Hierarch","Demiurge")]]],
+];
+// [id, português, inglês, é porcentagem?]
+const GRUPOS=[
+  ["main",[["atk","Ataque","ATK"],["def","Defesa","DEF"],["hp","HP","HP"],["spd","Velocidade","SPD"]]],
+  ["crit",[["critRate","Taxa de Crítico","Crit Rate",1],["critDmg","Dano Crítico","Crit DMG",1],["critRes","Resistência a Crítico","Crit RES",1]]],
+  ["bloq",[["block","Taxa de Bloqueio","Block Rate",1],["blockEff","Eficiência de Bloqueio","Block Efficiency",1],["prec","Precisão","Accuracy",1]]],
+  ["dano",[["dmg","Aumento de Dano","DMG Boost",1],["dmgRes","Resistência a Dano","DMG RES",1],["heal","Aumento de Cura","Healing Boost",1],["pve","Dano Bônus em PvE","PvE Bonus DMG",1],["pveRes","Resistência a Dano em PvE","PvE DMG RES",1]]],
+  ["efeito",[["effHit","Acerto de Efeito","Effect Hit Rate",1],["effRes","Resistência a Efeitos","Effect RES"]]],
+  ["maest",[["mast","Maestria Física","Physical Mastery"],["resFis","Resistência Física","Physical RES"],["mastEl","Maestria Elemental","Elemental Mastery"],["resEl","Resistência Elemental","Elemental RES"]]],
+  ["afin",[["afVento","Vento","Wind"],["afAgua","Água","Water"],["afFogo","Fogo","Fire"],["afLuz","Luz","Light"],["afTrevas","Trevas","Dark"]]],
+  ["egide",[["egVento","Vento","Wind"],["egAgua","Água","Water"],["egFogo","Fogo","Fire"],["egLuz","Luz","Light"],["egTrevas","Trevas","Dark"]]],
+];
+const ATTRS=GRUPOS.flatMap(([g,l])=>l.map(([id,pt,en,pc])=>({id,pt,en,pc:!!pc,g})));
+const NA_CONTA=["atk","critRate","critDmg"]; // os que perCast() usa hoje
+const FONTES=[["personagem","Personagem","Character"],["classe","Classe","Class"],["companheiro","Companheiro","Companion"],["equipamento","Equipamento","Equipment"],["reliquia","Relíquia","Relic"],
+  ["prato","Prato","Dish"],["mapa","Exploração do mapa","Map exploration"],["fantomon","Fantomon","Fantomon"],["guilda","Guilda","Guild"],["visual","Visual","Appearance"]];
+
 /* ---------- textos (PT / EN): toda chave existe nos dois ---------- */
 const TXT = {
  pt:{
+  tabProfile:"Perfil", goProfile:"Abrir o Perfil", classTitle:"Classe", calcChar:"Teu personagem",
+  c1:"Caminho", c2:"Subclasse", c3:"Evolução", vGeral:"Gerais", vDet:"Detalhes",
+  gMain:"Principais", gCrit:"Crítico", gBloq:"Bloqueio e precisão", gDano:"Dano e cura", gEfeito:"Efeitos", gMaest:"Maestrias e resistências", gAfin:"Afinidades", gEgide:"Égides",
+  afin:"Afinidade: {n}", egide:"Égide: {n}",
+  geralNote:"Copia os totais da tela do jogo. Pode digitar <b>48400</b>, <b>48,4k</b> ou <b>48,4 mil</b>. Os marcados com <span class=\"conta-sim\">●</span> já entram na conta de dano. Os outros ficam guardados até a gente descobrir a fórmula.",
+  detNote:"De onde vem cada ponto. Serve pra entender o personagem: a conta de dano usa só os gerais.",
+  addAttr:"+ Atributo", nFill:"preenchidos: {n}", somaT:"Conferir a soma", somaVazia:"Preenche alguma fonte pra comparar com os gerais.", somaNote:"✓ quer dizer que bate com o geral, com até 1% de folga porque o jogo arredonda.",
+  s_attr:"Atributo", s_soma:"Soma", s_geral:"Geral", noClass:"Sem classe",
   nav:"Seções", langLabel:"Idioma", tabCalc:"Calculadora", tabSetups:"Setups", tabAbout:"Sobre",
-  attrTitle:"Atributos do personagem", atk:"Ataque", critRate:"Taxa de Crítico (%)", critDmg:"Dano Crítico (%)", mast:"Maestria Física", lvl:"Nível",
+  attrTitle:"Atributos do personagem", lvl:"Nível",
   critLine:"Multiplicador médio de crítico:",
-  attrNote:"Dano = % × Ataque + fixo, vezes o crítico. Pra simular a Fúria Sangrenta, soma 40 na taxa de crítico. Maestria e nível ainda não entram na conta.",
+  attrNote:"Dano = % × Ataque + fixo, vezes o crítico. Pra simular a Fúria Sangrenta, soma 40 na taxa de crítico.",
   techTitle:"Técnicas", sortBy:"Ordenar por", addSkill:"+ Adicionar skill", loadEx:"Carregar exemplo", editSkill:"Editar skill",
-  noSkill:"Nenhuma skill ainda", noSkillTip:"Adiciona as tuas uma por uma, ou carrega o exemplo (Berserk nível 82) pra ver o app funcionando.",
+  noSkill:"Nenhuma skill ainda", noSkillTip:"Adiciona as tuas uma por uma, ou carrega o exemplo (Berserk nível 85) pra ver o app funcionando.",
   noSetup:"Os setups são montados com as tuas skills. Adiciona a primeira pra começar.", pickSome:"Escolhe as skills deste setup.",
   f_new:"Nova skill", f_name:"Nome", f_quality:"Qualidade", f_stars:"Estrelas", f_element:"Elemento", f_target:"Alvo", f_pct:"% do ATK por uso", f_flat:"Valor fixo por uso", f_cd:"Recarga (turnos)", f_note:"Nota (opcional)",
   f_save:"Salvar", f_del:"Apagar", f_cancel:"Cancelar", f_dup:"Já existe uma skill com esse nome.", f_delAsk:"Apagar {n}? Ela sai dos setups também.",
-  exAsk:"Trocar teus dados pelo exemplo (Berserk nível 82)? O que você preencheu é apagado, e também o que está na conta, se você estiver conectado.",
+  exAsk:"Trocar teus dados pelo exemplo (Berserk nível 85)? O que você preencheu é apagado, e também o que está na conta, se você estiver conectado.",
   techNote:"Toca em qualquer número pra editar: salva sozinho. O lápis abre a skill inteira. Na tabela a % fica em decimal (2.92 = 292%). Dano/turno = dano/uso ÷ (recarga + 1), uma estimativa de quantas vezes a skill dispara.",
   c_name:"Skill", c_rarity:"Raridade", c_element:"Elem.", c_pct:"%/uso", c_flat:"Fixo/uso", c_cd:"Recarga", c_target:"Alvo", c_perCast:"Dano/uso", c_perTurn:"Dano/turno", c_tag:"Nota",
   all:"Todos", phys:"Físico", fogo:"Fogo", vento:"Vento", trevas:"Trevas", agua:"Água", luz:"Luz", buff:"Buff",
@@ -422,7 +499,7 @@ const TXT = {
   cfgTitle:"Configurações", dataNote:"Os botões Upload e Download, no topo, guardam e abrem uma cópia em arquivo. Aqui dá pra carregar o exemplo ou começar do zero.",
   accTitle:"Conta", signIn:"Entrar com Google", signInShort:"Entrar", signOut:"Sair", delAcc:"Apagar minha conta",
   accOut:"Entra com tua conta Google pra ver os mesmos dados no PC e no celular. Sem conta, tudo continua salvo só neste navegador.",
-  accIn:"Conectado como {n}", accNote:"Na nuvem ficam só teus atributos, skills e setups, e o login guarda teu nome e e-mail do Google. Outros jogadores não têm acesso. Dá pra apagar quando quiser.",
+  accIn:"Conectado como {n}", accNote:"Na nuvem ficam só teu perfil no jogo, skills e setups, e o login guarda teu nome e e-mail do Google. Outros jogadores não têm acesso. Dá pra apagar quando quiser.",
   stSync:"Sincronizando…", stOk:"Tudo salvo na tua conta.", stPend:"Salvo neste aparelho. Vai pra conta quando a internet voltar.", stConf:"Este aparelho e a conta têm dados diferentes. Escolhe qual vale.",
   stErr:"Não consegui salvar na conta ({n}). Teus dados continuam neste aparelho.", stLoad:"Carregando o login…", stNoSdk:"O login não carregou. Confere a internet e recarrega a página.",
   erPopup:"O navegador bloqueou a janela do Google. Libera os pop-ups deste site e tenta de novo.", erNet:"Sem internet. Tenta de novo quando voltar.", erLogin:"Não deu pra entrar ({n}).",
@@ -432,8 +509,8 @@ const TXT = {
   upload:"Upload", download:"Download", uploadTip:"Abrir um arquivo JSON salvo antes", downloadTip:"Baixar teus dados em JSON",
   upAsk:"Trocar teus dados atuais pelos do arquivo? Ele tem {n}.", upSkills:"{n} skills", upFrom:"salvas em {n}", upNew:"Esse arquivo foi feito numa versão mais nova do app. Recarrega a página e tenta de novo.",
   stOld:"Tua conta foi salva por uma versão mais nova do app. Recarrega a página pra continuar sincronizando.",
-  tabHelp:"Como usar", helpTitle:"Como usar", helpIntro:"O app começa vazio e você preenche com os números do teu personagem. Quer ver funcionando antes? Carrega o exemplo, um Berserk nível 82.",
-  g1t:"Coloca teus atributos", g1:"Preenche <b>Ataque</b>, <b>Taxa de Crítico</b> e <b>Dano Crítico</b> com os valores da tela do teu personagem.",
+  tabHelp:"Como usar", helpTitle:"Como usar", helpIntro:"O app começa vazio e você preenche com os números do teu personagem. Quer ver funcionando antes? Carrega o exemplo, um Berserk nível 85.",
+  g1t:"Monta teu perfil", g1:"Escolhe tua classe e preenche <b>Ataque</b>, <b>Taxa de Crítico</b> e <b>Dano Crítico</b> com os valores da tela do teu personagem. O resto é opcional.",
   g2t:"Adiciona tuas skills", g2:"Clica em <b>+ Adicionar skill</b> e copia da descrição a <b>%</b>, o <b>valor fixo</b> e a <b>recarga</b>. Se ela bate várias vezes, soma os hits. Escolhendo um nome da lista, elemento, alvo e recarga já vêm preenchidos. <span class=\"so-pc\">Clica no título da coluna pra ordenar.</span><span class=\"so-cel\">Usa o \"Ordenar por\" pra mudar a ordem dos cartões.</span>",
   g3t:"Monta teus setups", g3:"Escolhe 4 skills pra <b>Boss</b>, <b>Padrão</b> e <b>Área</b>. O app soma o dano por turno e avisa de combo, quebra de armadura repetida e skill elemental.",
   g4t:"Entende os números", g4:"<b>Dano/uso</b> é quanto a skill bate numa vez. <b>Dano/turno</b> divide pela recarga, pra comparar skill forte e lenta com fraca e rápida. O <span class=\"amp\">▲</span> marca skill que ajuda as outras.",
@@ -441,16 +518,16 @@ const TXT = {
   g6t:"Guarda uma cópia", g6:"No topo, <b>Download</b> <span class=\"so-cel\">(seta pra baixo)</span> baixa teus dados num arquivo e <b>Upload</b> <span class=\"so-cel\">(seta pra cima)</span> abre esse arquivo de volta. Serve de backup ou pra mandar tua build pra alguém.",
   goCalc:"Abrir a Calculadora", goSetups:"Abrir os Setups", goData:"Ver minha conta",
   reset:"Apagar tudo",
-  resetAsk:"Apagar atributos, skills e setups e começar do zero? Se você estiver conectado, apaga da conta também.",
+  resetAsk:"Apagar perfil, skills e setups e começar do zero? Se você estiver conectado, apaga da conta também.",
   imported:"Dados carregados!", badFile:"Esse arquivo não é do SxS Stats ou está danificado. Nada foi alterado.",
-  aboutTitle:"Sobre", aboutNote:"Calculadora de dano e montador de build para Sword x Staff, feita por jogador, sem vínculo com o jogo. Exemplo: Berserk nível 82, em 27/12/2026. Nomes em inglês: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
+  aboutTitle:"Sobre", aboutNote:"Calculadora de dano e montador de build para Sword x Staff, feita por jogador, sem vínculo com o jogo. Exemplo: Berserk com atributos do nível 85 e skills do nível 82, em 28/12/2026. Nomes em inglês: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
   accTerms:"Ao entrar, você concorda com a <a href=\"#privacidade\">privacidade</a> e os <a href=\"#termos\">termos de uso</a>.",
   privTitle:"Privacidade", termsTitle:"Termos de uso",
   priv:`<p>Atualizado em 28/12/2026. Resumo: o site guarda só o que precisa pra funcionar, não tem anúncio, não usa ferramenta de estatística e não vende dado nenhum.</p>
-<h3>Sem login</h3><p>Teus atributos, skills, setups e idioma ficam salvos só no teu navegador. O criador do site não vê nada disso.</p>
-<h3>Com login do Google</h3><ul><li><b>Do Google:</b> nome, e-mail, link da foto e um código da conta. Servem pra saber que é você. O site não recebe tua senha.</li><li><b>Do app:</b> atributos, skills, setups e a data em que foram salvos, pra aparecerem iguais nos teus aparelhos.</li></ul>
+<h3>Sem login</h3><p>Teu perfil no jogo (classe, nível e atributos), skills, setups e idioma ficam salvos só no teu navegador. O criador do site não vê nada disso.</p>
+<h3>Com login do Google</h3><ul><li><b>Do Google:</b> nome, e-mail, link da foto e um código da conta. Servem pra saber que é você. O site não recebe tua senha.</li><li><b>Do app:</b> perfil no jogo, skills, setups e a data em que foram salvos, pra aparecerem iguais nos teus aparelhos.</li></ul>
 <h3>Onde fica e quem vê</h3><p>Os dados da conta ficam no Firebase, serviço do Google, que pode guardar fora do Brasil. Outros jogadores não têm acesso. O criador do site consegue ver pelo painel do Firebase, e só usa isso pra manter o site e resolver problema.</p><p>O site fica no GitHub Pages e carrega o login do Google ao abrir, mesmo sem você entrar. Por isso GitHub e Google recebem dados técnicos do acesso, como o endereço IP. Vale a política de cada um: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> e <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>.</p>
-<h3>Por quanto tempo e como apagar</h3><ul><li><b>Conta:</b> fica até você apagar. Em Conta, "Apagar minha conta" remove o login e os dados da nuvem. Cópias de segurança do Google podem levar um tempo pra sumir.</li><li><b>Navegador:</b> em Configurações, "Apagar tudo" limpa atributos, skills e setups.</li><li><b>Levar embora:</b> o botão Download baixa tudo em JSON.</li></ul>
+<h3>Por quanto tempo e como apagar</h3><ul><li><b>Conta:</b> fica até você apagar. Em Conta, "Apagar minha conta" remove o login e os dados da nuvem. Cópias de segurança do Google podem levar um tempo pra sumir.</li><li><b>Navegador:</b> em Configurações, "Apagar tudo" limpa perfil, skills e setups.</li><li><b>Levar embora:</b> o botão Download baixa tudo em JSON.</li></ul>
 <h3>Teus direitos</h3><p>Pela LGPD, você pode ver, corrigir, levar ou apagar teus dados, quase tudo direto no site. Pra outro pedido ou dúvida, abre uma mensagem no <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">GitHub do projeto</a>. Lá é público, então não escreve dado pessoal.</p>
 <h3>Mudanças</h3><p>Se isto mudar, a data lá em cima muda junto.</p>`,
   terms:`<p>Atualizado em 28/12/2026. Usando o site, você concorda com o que está aqui.</p>
@@ -458,16 +535,24 @@ const TXT = {
   version:"Versão", updText:"Nova atualização disponível!", updGo:"Recarregar", updLater:"Agora não",
  },
  en:{
+  tabProfile:"Profile", goProfile:"Open Profile", classTitle:"Class", calcChar:"Your character",
+  c1:"Path", c2:"Subclass", c3:"Evolution", vGeral:"Totals", vDet:"Details",
+  gMain:"Main", gCrit:"Crit", gBloq:"Block and accuracy", gDano:"Damage and healing", gEfeito:"Effects", gMaest:"Mastery and resistance", gAfin:"Affinities", gEgide:"Aegis",
+  afin:"{n} Affinity", egide:"{n} Aegis",
+  geralNote:"Copy the totals from the game screen. You can type <b>48400</b> or <b>48.4k</b>. The ones marked <span class=\"conta-sim\">●</span> already count towards damage. The others are kept until we find out the formula.",
+  detNote:"Where each point comes from. It helps you understand the character: the damage math only uses the totals.",
+  addAttr:"+ Stat", nFill:"filled in: {n}", somaT:"Check the sum", somaVazia:"Fill in a source to compare it with the totals.", somaNote:"✓ means it matches the total, within 1% because the game rounds.",
+  s_attr:"Stat", s_soma:"Sum", s_geral:"Total", noClass:"No class",
   nav:"Sections", langLabel:"Language", tabCalc:"Calculator", tabSetups:"Setups", tabAbout:"About",
-  attrTitle:"Character stats", atk:"ATK", critRate:"Crit Rate (%)", critDmg:"Crit DMG (%)", mast:"Physical Mastery", lvl:"Level",
+  attrTitle:"Character stats", lvl:"Level",
   critLine:"Average crit multiplier:",
-  attrNote:"Damage = % × ATK + flat, times crit. To simulate Boiling Bloodlust, add 40 to Crit Rate. Mastery and level are not part of the math yet.",
+  attrNote:"Damage = % × ATK + flat, times crit. To simulate Boiling Bloodlust, add 40 to Crit Rate.",
   techTitle:"Techniques", sortBy:"Sort by", addSkill:"+ Add skill", loadEx:"Load example", editSkill:"Edit skill",
-  noSkill:"No skills yet", noSkillTip:"Add yours one by one, or load the example (level 82 Berserker) to see the app working.",
+  noSkill:"No skills yet", noSkillTip:"Add yours one by one, or load the example (level 85 Berserker) to see the app working.",
   noSetup:"Setups are built from your skills. Add the first one to get started.", pickSome:"Pick the skills for this setup.",
   f_new:"New skill", f_name:"Name", f_quality:"Quality", f_stars:"Stars", f_element:"Element", f_target:"Target", f_pct:"% of ATK per use", f_flat:"Flat value per use", f_cd:"Cooldown (turns)", f_note:"Note (optional)",
   f_save:"Save", f_del:"Delete", f_cancel:"Cancel", f_dup:"There is already a skill with this name.", f_delAsk:"Delete {n}? It is removed from your setups too.",
-  exAsk:"Replace your data with the example (level 82 Berserker)? What you filled in is erased, including what is in your account if you are signed in.",
+  exAsk:"Replace your data with the example (level 85 Berserker)? What you filled in is erased, including what is in your account if you are signed in.",
   techNote:"Tap any number to edit it: it saves by itself. The pencil opens the whole skill. In the table, % is a decimal (2.92 = 292%). DMG/turn = DMG/use ÷ (cooldown + 1), an estimate of how often the skill fires.",
   c_name:"Skill", c_rarity:"Rarity", c_element:"Elem.", c_pct:"%/use", c_flat:"Flat/use", c_cd:"Cooldown", c_target:"Target", c_perCast:"DMG/use", c_perTurn:"DMG/turn", c_tag:"Note",
   all:"All", phys:"Physical", fogo:"Fire", vento:"Wind", trevas:"Dark", agua:"Water", luz:"Light", buff:"Buff",
@@ -481,7 +566,7 @@ const TXT = {
   cfgTitle:"Settings", dataNote:"The Upload and Download buttons at the top open and save a file copy. Here you can load the example or start from scratch.",
   accTitle:"Account", signIn:"Sign in with Google", signInShort:"Sign in", signOut:"Sign out", delAcc:"Delete my account",
   accOut:"Sign in with your Google account to see the same data on your computer and phone. Without an account, everything stays saved only in this browser.",
-  accIn:"Signed in as {n}", accNote:"The cloud only keeps your stats, skills and setups, and the login keeps your Google name and email. Other players can't access it. You can delete it anytime.",
+  accIn:"Signed in as {n}", accNote:"The cloud only keeps your game profile, skills and setups, and the login keeps your Google name and email. Other players can't access it. You can delete it anytime.",
   stSync:"Syncing…", stOk:"Everything saved to your account.", stPend:"Saved on this device. It goes to your account when you are back online.", stConf:"This device and your account have different data. Choose which one to keep.",
   stErr:"Could not save to your account ({n}). Your data is still on this device.", stLoad:"Loading sign-in…", stNoSdk:"Sign-in did not load. Check your connection and reload the page.",
   erPopup:"The browser blocked the Google window. Allow pop-ups for this site and try again.", erNet:"You are offline. Try again when you are back.", erLogin:"Could not sign in ({n}).",
@@ -491,8 +576,8 @@ const TXT = {
   upload:"Upload", download:"Download", uploadTip:"Open a JSON file you saved before", downloadTip:"Download your data as JSON",
   upAsk:"Replace your current data with the file's? It has {n}.", upSkills:"{n} skills", upFrom:"saved on {n}", upNew:"This file was made by a newer version of the app. Reload the page and try again.",
   stOld:"Your account was saved by a newer version of the app. Reload the page to keep syncing.",
-  tabHelp:"How to use", helpTitle:"How to use", helpIntro:"The app starts empty and you fill it with your character's numbers. Want to see it working first? Load the example, a level 82 Berserker.",
-  g1t:"Enter your stats", g1:"Fill in <b>ATK</b>, <b>Crit Rate</b> and <b>Crit DMG</b> with the values from your character screen.",
+  tabHelp:"How to use", helpTitle:"How to use", helpIntro:"The app starts empty and you fill it with your character's numbers. Want to see it working first? Load the example, a level 85 Berserker.",
+  g1t:"Set up your profile", g1:"Pick your class and fill in <b>ATK</b>, <b>Crit Rate</b> and <b>Crit DMG</b> with the values from your character screen. The rest is optional.",
   g2t:"Add your skills", g2:"Click <b>+ Add skill</b> and copy the <b>%</b>, the <b>flat value</b> and the <b>cooldown</b> from the description. If it hits several times, add up the hits. If you pick a name from the list, element, target and cooldown are filled in for you. <span class=\"so-pc\">Click a column title to sort.</span><span class=\"so-cel\">Use \"Sort by\" to reorder the cards.</span>",
   g3t:"Build your setups", g3:"Pick 4 skills for <b>Boss</b>, <b>Standard</b> and <b>AoE</b>. The app adds up the damage per turn and points out combos, repeated armor break and elemental skills.",
   g4t:"Read the numbers", g4:"<b>DMG/use</b> is what the skill hits for once. <b>DMG/turn</b> divides it by the cooldown, so you can compare slow heavy skills with fast light ones. <span class=\"amp\">▲</span> marks skills that help the others.",
@@ -500,16 +585,16 @@ const TXT = {
   g6t:"Keep a copy", g6:"At the top, <b>Download</b> <span class=\"so-cel\">(down arrow)</span> saves your data to a file and <b>Upload</b> <span class=\"so-cel\">(up arrow)</span> opens it again. Use it as a backup or to send your build to someone.",
   goCalc:"Open the Calculator", goSetups:"Open Setups", goData:"See my account",
   reset:"Erase everything",
-  resetAsk:"Erase stats, skills and setups and start from scratch? If you are signed in, they are erased from your account too.",
+  resetAsk:"Erase profile, skills and setups and start from scratch? If you are signed in, they are erased from your account too.",
   imported:"Data loaded!", badFile:"This file is not from SxS Stats or is damaged. Nothing was changed.",
-  aboutTitle:"About", aboutNote:"Damage calculator and build planner for Sword x Staff, made by a player, not affiliated with the game. Example: level 82 Berserker, as of 2026-12-27. English names: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
+  aboutTitle:"About", aboutNote:"Damage calculator and build planner for Sword x Staff, made by a player, not affiliated with the game. Example: Berserker with level 85 stats and level 82 skills, as of 2026-12-28. English names: <a href=\"https://www.prydwen.gg/sword-x-staff/skills\" target=\"_blank\" rel=\"noopener\">Prydwen</a>.",
   accTerms:"By signing in, you agree to the <a href=\"#privacidade\">privacy policy</a> and the <a href=\"#termos\">terms of use</a>.",
   privTitle:"Privacy", termsTitle:"Terms of use",
   priv:`<p>Updated on 2026-12-28. In short: the site keeps only what it needs to work, has no ads, uses no analytics and sells no data.</p>
-<h3>Without signing in</h3><p>Your stats, skills, setups and language are saved only in your browser. The site's creator sees none of it.</p>
-<h3>With Google sign-in</h3><ul><li><b>From Google:</b> name, email, photo link and an account code. They are used to know it's you. The site never receives your password.</li><li><b>From the app:</b> stats, skills, setups and the date they were saved, so they match across your devices.</li></ul>
+<h3>Without signing in</h3><p>Your game profile (class, level and stats), skills, setups and language are saved only in your browser. The site's creator sees none of it.</p>
+<h3>With Google sign-in</h3><ul><li><b>From Google:</b> name, email, photo link and an account code. They are used to know it's you. The site never receives your password.</li><li><b>From the app:</b> game profile, skills, setups and the date they were saved, so they match across your devices.</li></ul>
 <h3>Where it is kept and who sees it</h3><p>Account data is kept in Firebase, a Google service, which may store it outside your country. Other players can't access it. The site's creator can see it in the Firebase console, and only uses that to run the site and fix problems.</p><p>The site is hosted on GitHub Pages and loads Google's sign-in when it opens, even if you don't sign in. So GitHub and Google receive technical access data, such as your IP address. Their own policies apply: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>.</p>
-<h3>How long, and how to delete</h3><ul><li><b>Account:</b> kept until you delete it. Under Account, "Delete my account" removes the login and the cloud data. Google's backup copies may take a while to disappear.</li><li><b>Browser:</b> under Settings, "Erase everything" clears stats, skills and setups.</li><li><b>Take it with you:</b> the Download button saves everything as JSON.</li></ul>
+<h3>How long, and how to delete</h3><ul><li><b>Account:</b> kept until you delete it. Under Account, "Delete my account" removes the login and the cloud data. Google's backup copies may take a while to disappear.</li><li><b>Browser:</b> under Settings, "Erase everything" clears profile, skills and setups.</li><li><b>Take it with you:</b> the Download button saves everything as JSON.</li></ul>
 <h3>Your rights</h3><p>You can see, correct, take or delete your data, almost all of it right on the site. For other requests or questions, open a message on the <a href="https://github.com/mmbrosium/sxs-stats/issues" target="_blank" rel="noopener">project's GitHub</a>. It is public, so don't post personal data there.</p>
 <h3>Changes</h3><p>If this changes, the date at the top changes too.</p>`,
   terms:`<p>Updated on 2026-12-28. By using the site, you agree to what is written here.</p>
@@ -544,8 +629,8 @@ function targetTxt(x){ return lang==="en"?(TARGET_EN[x]||x):x; }
 
 /* ---------- estado ---------- */
 const ELS=["phys","fogo","vento","trevas","agua","luz","buff"];
-const STAT_IDS=["atk","critRate","critDmg","mast","lvl"];
-let skills=[], pickState={}, sortKey="perCast", sortDir=-1, elFilter="all";
+const STAT_IDS=["lvl",...ATTRS.map(a=>a.id)];
+let skills=[], pickState={}, perfil={}, sortKey="perCast", sortDir=-1, elFilter="all";
 
 function cleanSkill(s){
   return {name:String(s.name??""),rarity:String(s.rarity??"—"),element:ELS.includes(s.element)?s.element:"phys",
@@ -563,7 +648,7 @@ function load(){
   if(!jaVeio&&temAlgo){
     // vem de antes da 1.4.1, quando só o que era editado ficava salvo: o resto era o exemplo
     const ex=exemplo();
-    d.stats={...ex.stats,...d.stats}; d.skills=d.skills||ex.skills; d.picks={...ex.picks,...d.picks};
+    d.stats={...ANTIGO_STATS,...d.stats}; d.skills=d.skills||ex.skills; d.picks={...ex.picks,...d.picks};
   }
   usaDados(d); guarda();
   store("sxs_visto","1");
@@ -572,16 +657,114 @@ function load(){
 function guarda(){ store("sxs_skills",JSON.stringify(skills)); store("sxs_picks",JSON.stringify(pickState)); store("sxs_stats",JSON.stringify(getStats())); }
 function save(){ store("sxs_skills",JSON.stringify(skills)); mexeu(); }
 function savePicks(){ store("sxs_picks",JSON.stringify(pickState)); mexeu(); }
-function getStats(){ return Object.fromEntries(STAT_IDS.map(id=>[id,$(id).value])); }
-function setStats(o){ STAT_IDS.forEach(id=>$(id).value=o[id]); }
+function getStats(){ return perfil; }
+// perfil = {cls:"guerreiro.duelista", lvl, atributos gerais, det:{fonte:{atributo}}}; número guardado como texto, "" = não preenchido
+const numTxt=v=>{ v=parseFloat(v); return isFinite(v)?String(v):""; };
+function achaClasse(cls){ // devolve só a parte do caminho que existe
+  const out=[]; let l=CLASSES;
+  for(const id of String(cls??"").split(".")){ const c=l&&l.find(x=>x[0]===id); if(!c) break; out.push(c); l=c[3]; }
+  return out;
+}
+function cleanStats(st){
+  const o={cls:achaClasse(st.cls).map(c=>c[0]).join("."),det:{}};
+  STAT_IDS.forEach(id=>o[id]=numTxt(st[id]));
+  FONTES.forEach(([f])=>{
+    const d=st.det&&st.det[f], x={};
+    if(d) ATTRS.forEach(a=>{ const v=numTxt(d[a.id]); if(v) x[a.id]=v; });
+    if(Object.keys(x).length) o.det[f]=x;
+  });
+  return o;
+}
 function saveStats(){ store("sxs_stats",JSON.stringify(getStats())); mexeu(); }
 
 /* ---------- contas ---------- */
-function num(id){ return parseFloat($(id).value)||0; }
+function num(id){ return parseFloat(perfil[id])||0; }
 function critMult(){ return 1 + (num("critRate")/100)*(num("critDmg")/100); }
 function perCast(s){ return (s.pct*num("atk") + s.flat) * critMult(); }
 function perTurn(s){ return perCast(s) / ((s.cd||0)+1); }
 function fmt(n){ return Math.round(n).toLocaleString(lang==="en"?"en-US":"pt-BR"); }
+
+/* ---------- perfil ---------- */
+let vista="geral";
+const extras={}; // atributo adicionado numa fonte e ainda sem valor
+const nomeDe=x=>x[lang==="en"?2:1];
+const nomeAttr=a=>{ const n=lang==="en"?a.en:a.pt; return a.g==="afin"||a.g==="egide"?t(a.g,n):n; };
+const attrDe=id=>ATTRS.find(a=>a.id===id);
+// aceita 48400, 48.400, 48,4k e 48,4 mil. Devolve texto de número, "" se vazio, null se não entendeu
+function leNum(txt,pc){
+  let v=String(txt).trim().toLowerCase().replace(/%|\s/g,""), k=1;
+  if(!v) return "";
+  v=v.replace(/(mil|k)$/,()=>{ k=1e3; return ""; });
+  if(!/^[\d.,]*\d[\d.,]*$/.test(v)) return null;
+  const milhar=!pc&&k===1&&/^[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*$/.test(v);
+  const i=milhar?-1:Math.max(v.lastIndexOf("."),v.lastIndexOf(","));
+  const n=parseFloat(i<0?v.replace(/[.,]/g,""):v.slice(0,i).replace(/[.,]/g,"")+"."+v.slice(i+1));
+  return isFinite(n)?String(+(n*k).toFixed(4)):null;
+}
+function mostra(v){ return v===""||v===undefined?"":(+v).toLocaleString(lang==="en"?"en-US":"pt-BR",{maximumFractionDigits:4}); }
+function campo(a,f){ // f = fonte; sem ela é o atributo geral
+  const id=f?`d-${f}-${a.id}`:a.id, v=f?(perfil.det[f]||{})[a.id]:perfil[a.id];
+  const marca=!f&&NA_CONTA.includes(a.id)?' <span class="conta-sim">●</span>':"";
+  return `<div class="stat"><label for="${id}">${nomeAttr(a)}${a.pc?" (%)":""}${marca}</label><input id="${id}" data-a="${a.id}"${f?` data-f="${f}"`:""} type="text" inputmode="decimal" autocomplete="off" value="${mostra(v)}"></div>`;
+}
+const cheios=n=>n?`<span class="r">${t("nFill",n)}</span>`:"";
+function renderPerfil(){
+  const foco=document.activeElement&&document.activeElement.id, abertos=[...document.querySelectorAll("#pfAttr details[open]")].map(d=>d.id);
+  const cam=achaClasse(perfil.cls);
+  $("pfClasse").innerHTML=[CLASSES,...cam.map(c=>c[3])].filter(Boolean).map((l,n)=>
+    `<div class="passo"${n?"":' style="margin-top:0"'}><span>${t("c"+(n+1))}</span><div class="opcs" role="group" aria-label="${t("c"+(n+1))}">${l.map(c=>
+      `<button type="button" id="cl-${c[0]}" aria-pressed="${cam[n]===c}" onclick="setClasse(${n},'${c[0]}')">${nomeDe(c)}</button>`).join("")}</div></div>`).join("");
+  $("lvl").value=perfil.lvl;
+  $("pfVista").innerHTML=["geral","det"].map(v=>`<button type="button" id="v-${v}" aria-pressed="${vista===v}" onclick="setVista('${v}')">${t(v==="det"?"vDet":"vGeral")}</button>`).join("");
+  $("pfAttr").innerHTML=vista==="geral"
+    ? GRUPOS.map(([g])=>{
+        const l=ATTRS.filter(a=>a.g===g), grade=`<div class="stats-grid">${l.map(a=>campo(a)).join("")}</div>`;
+        return g==="main"?grade:`<details id="g-${g}"${g==="crit"?" open":""}><summary>${t("g"+g[0].toUpperCase()+g.slice(1))}${cheios(l.filter(a=>perfil[a.id]).length)}</summary><div class="corpo">${grade}</div></details>`;
+      }).join("")+`<p class="note">${t("geralNote")}</p>`
+    : `<p class="note" style="margin-top:0">${t("detNote")}</p>`+FONTES.map(f=>{
+        const d=perfil.det[f[0]]||{}, na=a=>a.g==="main"||d[a.id]||(extras[f[0]]||[]).includes(a.id);
+        return `<details id="f-${f[0]}"><summary>${nomeDe(f)}${cheios(Object.keys(d).length)}</summary><div class="corpo"><div class="stats-grid">${ATTRS.filter(na).map(a=>campo(a,f[0])).join("")}</div>
+          <div class="controls"><select id="add-${f[0]}" aria-label="${t("addAttr")}: ${nomeDe(f)}" onchange="addAttr('${f[0]}',this.value)"><option value="">${t("addAttr")}</option>${ATTRS.filter(a=>!na(a)).map(a=>`<option value="${a.id}">${nomeAttr(a)}</option>`).join("")}</select></div></div></details>`;
+      }).join("")+`<details id="f-soma"><summary>${t("somaT")}</summary><div class="corpo"><div id="soma"></div></div></details>`;
+  renderSoma();
+  abertos.forEach(id=>{ if($(id)) $(id).open=true; });
+  if(foco&&$(foco)&&document.activeElement!==$(foco)) $(foco).focus();
+}
+function renderSoma(){
+  if(!$("soma")) return;
+  const linhas=ATTRS.map(a=>({a,s:FONTES.reduce((x,[f])=>x+(+(perfil.det[f]||{})[a.id]||0),0)})).filter(l=>l.s);
+  $("soma").innerHTML=!linhas.length?`<p class="note" style="margin:0">${t("somaVazia")}</p>`:
+    `<div class="soma">${["s_attr","s_soma","s_geral"].map(k=>`<span class="cab">${t(k)}</span>`).join("")}<span></span>${linhas.map(({a,s})=>{
+      const g=perfil[a.id], bate=g!==""&&Math.abs(s-g)<=Math.abs(g)*.01, u=a.pc?"%":"";
+      return `<span>${nomeAttr(a)}</span><span>${mostra(+s.toFixed(2))}${u}</span><span>${g===""?"—":mostra(g)+u}</span><span class="${bate?"g":"w"}">${bate?"✓":"≠"}</span>`;
+    }).join("")}</div><p class="note">${t("somaNote")}</p>`;
+}
+function renderResumo(){
+  const c=achaClasse(perfil.cls).pop();
+  const itens=[[t("classTitle"),c?nomeDe(c):t("noClass")],[t("lvl"),perfil.lvl||"—"],...NA_CONTA.map(id=>{ const a=attrDe(id); return [nomeAttr(a),perfil[id]===""?"—":mostra(perfil[id])+(a.pc?"%":"")]; })];
+  $("resumo").innerHTML=itens.map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join("");
+}
+function setClasse(n,id){ // clicar na escolhida desmarca
+  const p=perfil.cls?perfil.cls.split("."):[];
+  perfil.cls=[...p.slice(0,n),...(p[n]===id?[]:[id])].join(".");
+  saveStats(); renderPerfil(); renderResumo();
+}
+function setVista(v){ vista=v; renderPerfil(); }
+function addAttr(f,id){ if(!id) return; (extras[f]=extras[f]||[]).push(id); renderPerfil(); $(`d-${f}-${id}`).focus(); }
+document.querySelector('[data-tab="perfil"]').addEventListener("input",e=>{
+  const {a,f}=e.target.dataset; if(!a) return;
+  const v=leNum(e.target.value,a!=="lvl"&&attrDe(a).pc);
+  if(v===null) return; // ainda não é número: mantém o que já estava salvo
+  if(f){
+    const d={...perfil.det[f]}; if(v) d[a]=v; else { delete d[a]; if(!(extras[f]||[]).includes(a)) (extras[f]=extras[f]||[]).push(a); }
+    perfil.det={...perfil.det,[f]:d};
+  } else perfil[a]=v;
+  perfil=cleanStats(perfil);
+  saveStats(); renderSoma(); renderTable(); renderLoadouts();
+});
+document.querySelector('[data-tab="perfil"]').addEventListener("change",e=>{ // ao sair do campo, mostra o que ficou salvo
+  const {a,f}=e.target.dataset; if(a) e.target.value=a==="lvl"?perfil.lvl:mostra(f?(perfil.det[f]||{})[a]:perfil[a]);
+});
 
 /* ---------- calculadora ---------- */
 const COLS=["name","rarity","element","pct","flat","cd","target","perCast","perTurn","tag"];
@@ -608,6 +791,7 @@ function renderHead(){
 }
 function renderTable(){
   renderHead(); renderFilters();
+  renderResumo();
   const sem=!skills.length;
   $("semSkill").hidden=!sem; $("comSkill").hidden=$("tbl").hidden=sem;
   document.querySelector(".sortm").hidden=skills.length<2;
@@ -738,9 +922,9 @@ function carregaExemplo(){
 /* Arquivo e nuvem usam o mesmo formato, montado em normal(). Pra guardar algo novo:
    1) inclui em normal() e em usaDados(); 2) sobe o FORMATO; 3) em migra(), completa o que é antigo.
    Assim arquivo velho sempre abre, e app velho não estraga dado novo. */
-const FORMATO=1;
+const FORMATO=2; // 2: perfil com classe, todos os atributos e fontes (o que falta num arquivo antigo fica vazio)
 function migra(d){
-  // if((d.version||1)<2) d={...d, relics:{}};   <- exemplo de quando o formato mudar
+  // if((d.version||1)<3) d={...d, relics:{}};   <- exemplo de quando precisar converter
   return d;
 }
 function exportData(){
@@ -786,8 +970,8 @@ const velhas=new Set(); // versões que este aparelho já substituiu: aviso atra
 function setSync(o){ sync=o; store("sxs_sync",JSON.stringify(o)); }
 function setStatus(k,n){ situ=k; situN=n||""; renderConta(); }
 function normal(d){
-  const picks=cleanPicks(d.picks), st=d.stats||{};
-  return {stats:Object.fromEntries(STAT_IDS.map(id=>[id,String(st[id]??"")])),
+  const picks=cleanPicks(d.picks);
+  return {stats:cleanStats(d.stats||{}),
     skills:(Array.isArray(d.skills)?d.skills:[]).filter(Boolean).map(cleanSkill),
     picks:Object.fromEntries(SETUPS.map(su=>[su.id,picks[su.id]||["","","",""]]))};
 }
@@ -795,7 +979,7 @@ function vazio(){ return normal({}); }
 function exemplo(){ return normal({stats:EXEMPLO_STATS,skills:DEFAULT_SKILLS,picks:Object.fromEntries(SETUPS.map(su=>[su.id,su.picks]))}); }
 function daqui(){ return normal({stats:getStats(),skills,picks:pickState}); }
 function igual(a,b){ return JSON.stringify(normal(a))===JSON.stringify(normal(b)); }
-function usaDados(d){ d=normal(d); skills=d.skills; pickState=d.picks; setStats(d.stats); }
+function usaDados(d){ d=normal(d); skills=d.skills; pickState=d.picks; perfil=d.stats; }
 
 function mexeu(){
   edicoes++;
@@ -980,10 +1164,9 @@ function renderAll(){
   document.querySelectorAll("[data-i18n-label]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.i18nLabel)));
   document.querySelectorAll("[data-i18n-title]").forEach(e=>e.title=t(e.dataset.i18nTitle));
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  renderTable(); renderLoadouts(); renderConta();
+  renderPerfil(); renderTable(); renderLoadouts(); renderConta();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-STAT_IDS.forEach(id=>$(id).addEventListener("input",()=>{ saveStats(); renderTable(); renderLoadouts(); }));
 $("sortSel").onchange=e=>sortBy(e.target.value);
 addEventListener("hashchange",showTab);
 $("versao").textContent=VERSAO;

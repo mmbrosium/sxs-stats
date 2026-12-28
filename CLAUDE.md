@@ -32,7 +32,10 @@ Cada skill tem: `name, rarity, element, pct, flat, hits, cd, target, tag`.
 ## Estrutura do app
 - **Arquivo e nuvem usam o mesmo formato** (`normal()`, `FORMATO`, `migra()`): o passo a passo pra
   guardar um dado novo está no comentário acima do `FORMATO`. Arquivo antigo tem que sempre abrir.
-- **Abas** por hash (`#calc`, `#setups`, `#ajuda`, `#sobre`): bloco `data-tab` + link no `<nav>`.
+- **Perfil** (`perfil`): `cls` (caminho em `CLASSES`), `lvl`, os atributos de `ATTRS` e `det` (por fonte, `FONTES`).
+  Fica todo dentro de `stats`, que o `firestore.rules` limita a 40 campos. `NA_CONTA` = os que entram no dano.
+  O geral já é a soma das fontes: nunca somar os dois.
+- **Abas** por hash (`#perfil`, `#calc`, `#setups`, `#ajuda`, `#sobre`): bloco `data-tab` + link no `<nav>`.
 - **Idiomas:** `TXT.pt` e `TXT.en` com as mesmas chaves; `t("chave")` no JS, `data-i18n` no HTML.
   Texto novo entra sempre nos dois.
 - **Skills são salvas em português** (o nome é o que liga a skill ao setup). `SKILLS_EN` só traduz
